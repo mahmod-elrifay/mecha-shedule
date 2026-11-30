@@ -1,10 +1,10 @@
-const CACHE_NAME = 'mechatronics-g8-netlify-v1';
+const CACHE_NAME = 'mechatronics-g8-github-v2';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './web-app-manifest-192x192.png',
+  './web-app-manifest-512x512.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,7 +39,9 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
           return res;
         })
-        .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))
+        .catch(() =>
+          caches.match(event.request).then((r) => r || caches.match('./index.html') || caches.match('./'))
+        )
     );
     return;
   }
