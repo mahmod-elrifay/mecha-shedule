@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <!-- PWA & Mobile Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Group 8">
+    <meta name="application-name" content="Group 8">
+    <meta name="theme-color" content="#F7F7F6">
+    <meta name="format-detection" content="telephone=no">
+
+    <title>Mechatronics · Group 8</title>
+
+    <!-- Static Manifest & Icons for Netlify -->
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+
+    <style>
+        :root {
+            --font-native: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
+            --bg-outer: #ECECEB;
+            --bg-canvas: #F7F7F6;
+            --surface-sheet: #FFFFFF;
+            --surface-card: #F4F5F6;
+            --surface-card-alt: #EFEFEF;
+            --text-primary: #1A1D1F;
+            --text-secondary: #7C828D;
+            --text-muted: #A3A8B2;
+            --border-subtle: #EDEDEC;
+            --accent: #1C2541;
+            --accent-dark: #11172A;
+            --accent-soft: #E8ECF4;
+            --danger: #E04F5F;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+            font-family: var(--font-native);
+            color: var(--text-primary);
+            background-color: var(--bg-canvas);
+            font-synthesis: none;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: var(--font-native);
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+            font-family: var(--font-native);
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        body { width: 100%; min-height: 100dvh; }
+        .mobile-frame {
+            width: 100%; max-width: none; min-height: 100dvh;
+            background-color: var(--bg-canvas); display: flex;
+            flex-direction: column; position: relative; overflow-x: hidden;
+        }
+
+        .view-pane {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-top: calc(18px + var(--safe-top));
+        }
+
+        .white-sheet {
+            flex: 1;
+            background-color: var(--surface-sheet);
+            border-radius: 32px 32px 0 0;
+            padding: 20px 20px calc(92px + var(--safe-bottom));
+            box-shadow: 0 -4px 24px rgba(26, 29, 31, 0.03);
+        }
+
+        .schedule-top-header {
+            padding: 6px 24px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .date-hero {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .date-hero-num {
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            color: var(--text-primary);
+        }
+
+        .date-hero-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .date-hero-weekday {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .date-hero-month {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .today-pill-btn {
+            padding: 9px 14px;
+            border: 0;
+            border-radius: 12px;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            transition: transform 0.14s ease, opacity 0.14s ease;
+        }
+
+        .today-pill-btn.install-btn {
+            background-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .icon-pill-btn {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 12px;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            transition: transform 0.14s ease, background-color 0.14s ease;
+        }
+
+        .icon-pill-btn.active {
+            background-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .today-pill-btn:active, .icon-pill-btn:active {
+            transform: scale(0.96);
+        }
+
+        .week-strip {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .day-pill {
+            height: 62px;
+            border: 0;
+            border-radius: 14px;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .day-pill span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .day-pill strong {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .day-pill.selected {
+            background-color: var(--accent);
+        }
+
+        .day-pill.selected span,
+        .day-pill.selected strong {
+            color: #FFFFFF;
+        }
+
+        .timeline-col-headers {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            align-items: center;
+            padding: 16px 0 12px;
+        }
+
+        .timeline-col-headers span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .course-col-header-right {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-left: 14px;
+        }
+
+        .sort-filter-btn {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            display: grid;
+            place-items: center;
+        }
+
+        .sort-filter-btn:hover {
+            background-color: var(--surface-card);
+            color: var(--text-primary);
+        }
+
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 68px 1fr;
+            align-items: stretch;
+        }
+
+        .timeline-time-cell {
+            padding-top: 6px;
+            padding-right: 12px;
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .timeline-start {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .timeline-end {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .timeline-card-cell {
+            padding-left: 14px;
+            padding-bottom: 16px;
+        }
+
+        .course-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            padding: 18px;
+            background-color: var(--surface-card);
+            color: var(--text-primary);
+            transition: transform 0.16s ease;
+        }
+
+        .course-card::before {
+            content: "";
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            width: 82px;
+            height: 82px;
+            border-radius: 0 0 0 64px;
+            background-color: rgba(26, 29, 31, 0.04);
+            pointer-events: none;
+        }
+
+        .course-card.active-card {
+            background-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .course-card.active-card::before {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .card-top-row {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+
+        .card-subtitle {
+            margin: 4px 0 0;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .course-card.active-card .card-subtitle {
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .card-dots-btn {
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            margin-right: -4px;
+            margin-top: -2px;
+        }
+
+        .course-card.active-card .card-dots-btn {
+            color: #FFFFFF;
+        }
+
+        .card-meta-list {
+            position: relative;
+            z-index: 1;
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .card-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .course-card.active-card .card-meta-item {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .instructor-badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: rgba(26, 29, 31, 0.10);
+            color: var(--text-primary);
+            font-size: 9px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .course-card.active-card .instructor-badge {
+            background-color: rgba(255, 255, 255, 0.24);
+            color: #FFFFFF;
+        }
+
+        .card-task-pill {
+            position: relative;
+            z-index: 1;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: rgba(26, 29, 31, 0.06);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .course-card.active-card .card-task-pill {
+            background-color: rgba(255, 255, 255, 0.20);
+            color: #FFFFFF;
+        }
+
+        .day-off-card {
+            margin-top: 8px;
+            padding: 36px 22px;
+            border-radius: 22px;
+            background-color: var(--surface-card);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .day-off-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background-color: #FFFFFF;
+            color: var(--text-primary);
+            display: grid;
+            place-items: center;
+            margin-bottom: 4px;
+        }
+
+        .day-off-card h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .day-off-card p {
+            margin: 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .view-top-header {
+            padding: 8px 22px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-heading-block h1,
+        .section-heading-block h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        .section-heading-block p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .minimal-add-btn {
+            padding: 8px 14px;
+            border: 0;
+            border-radius: 12px;
+            background-color: var(--surface-card);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .minimal-add-btn:active {
+            background-color: var(--surface-card-alt);
+        }
+
+        .filter-segments {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 4px;
+            border-radius: 14px;
+            background-color: var(--surface-card);
+            margin-bottom: 18px;
+        }
+
+        .filter-seg-btn {
+            height: 36px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.15s ease;
+        }
+
+        .filter-seg-btn.active {
+            background-color: #FFFFFF;
+            color: var(--text-primary);
+            box-shadow: 0 2px 8px rgba(26, 29, 31, 0.06);
+        }
+
+        .task-card {
+            padding: 15px 16px;
+            border-radius: 18px;
+            background-color: var(--surface-card);
+            display: grid;
+            grid-template-columns: 24px 1fr 28px;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .task-check-btn {
+            width: 22px;
+            height: 22px;
+            margin-top: 1px;
+            border-radius: 50%;
+            border: 1.8px solid #C4C8CE;
+            background-color: #FFFFFF;
+            color: #FFFFFF;
+            display: grid;
+            place-items: center;
+            padding: 0;
+        }
+
+        .task-card.done .task-check-btn {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .task-body h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .task-card.done .task-body h4 {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .task-meta {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .task-notes {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .task-del-btn {
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-muted);
+            display: grid;
+            place-items: center;
+        }
+
+        .task-del-btn:hover {
+            color: var(--danger);
+            background-color: rgba(224, 79, 95, 0.08);
+        }
+
+        /* Notification Card in Settings */
+        .notif-card {
+            padding: 16px;
+            border-radius: 18px;
+            background-color: var(--surface-card);
+            margin-bottom: 16px;
+        }
+
+        .notif-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .notif-row + .notif-row {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .notif-info strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .notif-info span {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .switch-toggle {
+            position: relative;
+            width: 46px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .switch-toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .switch-slider {
+            position: absolute;
+            inset: 0;
+            border-radius: 999px;
+            background-color: #D4D7DD;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .switch-slider::before {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: 3px;
+            bottom: 3px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            transition: transform 0.2s ease;
+        }
+
+        .switch-toggle input:checked + .switch-slider {
+            background-color: var(--accent);
+        }
+
+        .switch-toggle input:checked + .switch-slider::before {
+            transform: translateX(20px);
+        }
+
+        .admin-lock-box {
+            padding: 28px 20px;
+            border-radius: 22px;
+            background-color: var(--surface-card);
+            text-align: center;
+        }
+
+        .admin-lock-box h3 {
+            margin: 12px 0 6px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .admin-lock-box p {
+            margin: 0 0 18px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .admin-section-label {
+            margin: 20px 0 10px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .admin-action-btn {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 14px;
+            background-color: var(--surface-card);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .admin-action-btn.primary {
+            background-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .admin-class-item {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background-color: var(--surface-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .admin-class-info strong {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .admin-class-info span {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: calc(12px + var(--safe-bottom));
+            left: 50%; transform: translateX(-50%);
+            width: min(420px, calc(100% - 32px)); max-width: 420px;
+            height: 64px; padding: 0 12px;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-subtle); border-radius: 20px;
+            box-shadow: 0 8px 28px rgba(26, 29, 31, 0.10);
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            z-index: 30;
+        }
+
+        .nav-tab-btn {
+            position: relative;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: color 0.15s ease;
+        }
+
+        .nav-tab-btn.active {
+            color: var(--accent);
+        }
+
+        .nav-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: transparent;
+        }
+
+        .nav-tab-btn.active .nav-dot {
+            background-color: var(--accent);
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(26, 29, 31, 0.36);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 60;
+        }
+
+        .modal-sheet {
+            width: 100%;
+            max-width: 430px;
+            max-height: 90dvh;
+            overflow-y: auto;
+            background-color: #FFFFFF;
+            border-radius: 28px 28px 0 0;
+            padding: 12px 22px calc(26px + var(--safe-bottom));
+            box-shadow: 0 -10px 40px rgba(26, 29, 31, 0.14);
+        }
+
+        .sheet-grabber {
+            width: 36px;
+            height: 4px;
+            border-radius: 4px;
+            background-color: #E2E4E7;
+            margin: 0 auto 14px;
+        }
+
+        .sheet-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .sheet-title-row h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .close-circle-btn {
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 50%;
+            background-color: var(--surface-card);
+            color: var(--text-secondary);
+            display: grid;
+            place-items: center;
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .field-label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .field-input {
+            height: 44px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 1px solid #E5E7EB;
+            background-color: var(--surface-card);
+            color: var(--text-primary);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .field-input:focus {
+            border-color: var(--accent);
+            background-color: #FFFFFF;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .submit-btn {
+            height: 46px;
+            margin-top: 4px;
+            border: 0;
+            border-radius: 14px;
+            background-color: var(--accent);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .action-sheet-btn {
+            width: 100%;
+            height: 48px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 14px;
+            background-color: var(--surface-card);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .action-sheet-btn.destructive {
+            color: var(--danger);
+            background-color: rgba(224, 79, 95, 0.08);
+        }
+
+        .error-note {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--danger);
+            margin: 0;
+        }
+
+        .toast-pill {
+            position: fixed;
+            bottom: calc(78px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 18px;
+            border-radius: 999px;
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 90;
+            box-shadow: 0 8px 24px rgba(26, 29, 31, 0.2);
+            max-width: calc(100% - 32px);
+            text-align: center;
+        }
+
+        @media (max-width: 479px) {
+            .mobile-frame { max-width: none; width: 100%; }
+            .white-sheet { padding-left: clamp(14px, 4vw, 20px); padding-right: clamp(14px, 4vw, 20px); }
+            .timeline-col-headers, .timeline-row { grid-template-columns: minmax(58px, 18vw) minmax(0, 1fr); }
+            .timeline-card-cell { padding-left: clamp(8px, 3vw, 14px); }
+            .course-card { padding: clamp(14px, 4vw, 18px); }
+            .date-hero-num { font-size: clamp(34px, 10vw, 44px); }
+        }
+        @media (min-width: 600px) {
+            .mobile-frame { max-width: none; }
+            .view-pane { padding-top: calc(24px + var(--safe-top)); }
+            .schedule-top-header, .view-top-header { padding-left: clamp(24px, 4vw, 44px); padding-right: clamp(24px, 4vw, 44px); }
+            .white-sheet { padding-left: clamp(24px, 4vw, 44px); padding-right: clamp(24px, 4vw, 44px); }
+            .timeline-row, .timeline-col-headers { grid-template-columns: 80px minmax(0,1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-frame">
+
+        <!-- TAB 1: SCHEDULE VIEW -->
+        <section id="viewSchedule" class="view-pane">
+            <header class="schedule-top-header">
+                <div class="date-hero">
+                    <span class="date-hero-num tabular" id="heroDayNumber">30</span>
+                    <div class="date-hero-meta">
+                        <span class="date-hero-weekday" id="heroWeekday">Mon</span>
+                        <span class="date-hero-month tabular" id="heroMonthYear">Nov 2026</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="notifBellBtn" class="icon-pill-btn" onclick="toggleNotificationsQuick()" aria-label="Notifications" title="Lecture & Assignment Alerts">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                    </button>
+                    <button id="installAppBtn" class="today-pill-btn install-btn hidden" onclick="triggerInstallPrompt()">Install</button>
+                    <button class="today-pill-btn" onclick="jumpToToday()">Today</button>
+                </div>
+            </header>
+
+            <div class="white-sheet">
+                <div class="week-strip" id="weekStripContainer" role="tablist" aria-label="Week days"></div>
+
+                <div class="timeline-col-headers">
+                    <span>Time</span>
+                    <div class="course-col-header-right">
+                        <span id="courseHeaderLabel">Course</span>
+                        <button class="sort-filter-btn" onclick="toggleScheduleTypeFilter()" aria-label="Filter Lecture or Section" title="Filter All / Lectures / Sections">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="4" y1="6" x2="14" y2="6" />
+                                <line x1="4" y1="12" x2="11" y2="12" />
+                                <line x1="4" y1="18" x2="9" y2="18" />
+                                <polyline points="15 15 18 18 21 15" />
+                                <line x1="18" y1="6" x2="18" y2="18" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="timeline-list" id="scheduleTimelineContainer"></div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ASSIGNMENTS VIEW -->
+        <section id="viewAssignments" class="view-pane hidden">
+            <div class="view-top-header">
+                <div class="section-heading-block" style="margin-bottom: 0;">
+                    <h1>Assignments</h1>
+                    <p id="assignmentsCountSubtitle">0 pending tasks</p>
+                </div>
+                <button class="today-pill-btn" onclick="openNewAssignmentModal()">+ New</button>
+            </div>
+
+            <div class="white-sheet">
+                <div class="filter-segments">
+                    <button id="segPendingBtn" class="filter-seg-btn active" onclick="setAssignmentFilter('pending')">Pending</button>
+                    <button id="segCompletedBtn" class="filter-seg-btn" onclick="setAssignmentFilter('completed')">Completed</button>
+                </div>
+                <div id="assignmentsListContainer"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SETTINGS & ADMIN VIEW -->
+        <section id="viewAdmin" class="view-pane hidden">
+            <div class="view-top-header">
+                <div class="section-heading-block" style="margin-bottom: 0;">
+                    <h1>Settings</h1>
+                    <p>Mechatronics · Group 8</p>
+                </div>
+                <button id="adminLockHeaderBtn" class="minimal-add-btn hidden" onclick="lockAdmin()">Lock</button>
+            </div>
+
+            <div class="white-sheet">
+                <!-- Smart Notifications Settings -->
+                <p class="admin-section-label" style="margin-top: 0;">Notifications & Reminders</p>
+                <div class="notif-card">
+                    <div class="notif-row">
+                        <div class="notif-info">
+                            <strong>Enable Reminders</strong>
+                            <span id="notifPermissionStatus">Get notified before lectures & deadlines</span>
+                        </div>
+                        <label class="switch-toggle">
+                            <input type="checkbox" id="notifMasterSwitch" onchange="handleMasterNotifToggle(this.checked)">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="notif-row">
+                        <div class="notif-info">
+                            <strong>Before Lectures / Sections</strong>
+                            <span>Remind me ahead of class start</span>
+                        </div>
+                        <select id="lectureLeadSelect" class="field-input" style="height: 36px; width: auto;" onchange="updateNotifPrefs()">
+                            <option value="15">15 min</option>
+                            <option value="30" selected>30 min</option>
+                            <option value="60">1 hour</option>
+                        </select>
+                    </div>
+                    <div class="notif-row">
+                        <div class="notif-info">
+                            <strong>Assignment Deadline</strong>
+                            <span>24 hours (1 day) before due time</span>
+                        </div>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--accent);">1 Day Before</span>
+                    </div>
+                    <div class="notif-row">
+                        <button type="button" class="minimal-add-btn" style="width: 100%;" onclick="sendTestNotification()">Send Test Notification</button>
+                    </div>
+                </div>
+
+                <!-- Admin Lock / Unlock -->
+                <p class="admin-section-label">Admin Control</p>
+                <div id="adminLockedPanel" class="admin-lock-box">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <h3>Admin Access</h3>
+                    <p>Enter PIN (default: 2026) to edit lectures, sections, and timetable for future semesters.</p>
+                    <form class="form-stack" onsubmit="unlockAdminWithPin(event)">
+                        <input type="password" id="pinUnlockField" class="field-input" inputmode="numeric" placeholder="Enter PIN" required style="text-align: center; letter-spacing: 4px;">
+                        <p id="pinWrongText" class="error-note hidden">Incorrect PIN. Please try again.</p>
+                        <button type="submit" class="submit-btn">Unlock</button>
+                    </form>
+                </div>
+
+                <div id="adminUnlockedPanel" class="hidden">
+                    <p class="admin-section-label">Schedule & App Backup</p>
+                    <button class="admin-action-btn primary" onclick="openClassEditorModal()">
+                        <span>+ Add New Lecture / Section</span>
+                        <span>›</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="exportStandaloneHtml()">
+                        <span>Export Updated App (index.html)</span>
+                        <span>↓</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="exportJsonFile()">
+                        <span>Export JSON Backup</span>
+                        <span>↓</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="document.getElementById('importJsonInput').click()">
+                        <span>Import JSON Backup</span>
+                        <span>↑</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="openChangePinModal()">
+                        <span>Change Admin PIN</span>
+                        <span>›</span>
+                    </button>
+                    <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="importJsonFile(event)">
+
+                    <p class="admin-section-label">All Group 8 Classes</p>
+                    <div id="adminClassesList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <nav class="bottom-nav" aria-label="Main Navigation">
+            <button id="navScheduleBtn" class="nav-tab-btn active" onclick="switchView('Schedule')" aria-label="Lectures">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="17" rx="3" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span class="nav-dot"></span>
+            </button>
+
+            <button id="navAssignmentsBtn" class="nav-tab-btn" onclick="switchView('Assignments')" aria-label="Assignments">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="3" />
+                    <path d="m8.5 12 2.3 2.3L15.5 9.5" />
+                </svg>
+                <span class="nav-dot"></span>
+            </button>
+
+            <button id="navAdminBtn" class="nav-tab-btn" onclick="switchView('Admin')" aria-label="Settings">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19 12a7 7 0 0 0-.2-1.6l1.7-1.3-1.8-3-2 .8a7 7 0 0 0-1.4-.8L15 4h-3l-.4 2.1a7 7 0 0 0-1.4.8l-2-.8-1.8 3 1.7 1.3A7 7 0 0 0 8 12c0 .5.1 1.1.2 1.6l-1.7 1.3 1.8 3 2-.8a7 7 0 0 0 1.4.8L12 20h3l.4-2.1a7 7 0 0 0 1.4-.8l2 .8 1.8-3-1.7-1.3A7 7 0 0 0 19 12"/>
+                </svg>
+                <span class="nav-dot"></span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- MODALS -->
+    <div id="courseActionBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'courseActionBackdrop')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-title-row">
+                <h3 id="actionSheetCourseTitle">Course Options</h3>
+                <button class="close-circle-btn" onclick="closeModal('courseActionBackdrop')" aria-label="Close">✕</button>
+            </div>
+            <button class="action-sheet-btn" onclick="actionAddAssignmentForCourse()">
+                <span>+ Add Assignment</span>
+                <span>›</span>
+            </button>
+            <button id="actionEditClassBtn" class="action-sheet-btn hidden" onclick="actionEditSelectedCourse()">
+                <span>Edit Class</span>
+                <span>›</span>
+            </button>
+            <button id="actionDeleteClassBtn" class="action-sheet-btn destructive hidden" onclick="actionDeleteSelectedCourse()">
+                <span>Delete Class</span>
+                <span>✕</span>
+            </button>
+            <p id="actionAdminHint" class="error-note" style="color: var(--text-muted); font-weight: 500; margin-top: 6px;">
+                Unlock Admin in the Settings tab to edit or delete classes.
+            </p>
+        </div>
+    </div>
+
+    <div id="newAssignmentBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'newAssignmentBackdrop')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-title-row">
+                <h3>New Assignment</h3>
+                <button class="close-circle-btn" onclick="closeModal('newAssignmentBackdrop')" aria-label="Close">✕</button>
+            </div>
+            <form class="form-stack" onsubmit="saveNewAssignment(event)">
+                <label class="field-label">
+                    Title
+                    <input type="text" id="taskTitleInput" class="field-input" placeholder="e.g. Sheet 3 or Lab Report" required>
+                </label>
+                <label class="field-label">
+                    Subject
+                    <select id="taskSubjectSelect" class="field-input" required></select>
+                </label>
+                <label class="field-label">
+                    Due Date & Time (for 1-Day Reminder)
+                    <input type="datetime-local" id="taskDueInput" class="field-input" required>
+                </label>
+                <label class="field-label">
+                    Notes (Optional)
+                    <input type="text" id="taskNotesInput" class="field-input" placeholder="e.g. Submit to Eng. Riham">
+                </label>
+                <button type="submit" class="submit-btn">Save Assignment</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="classEditorBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'classEditorBackdrop')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-title-row">
+                <h3 id="classEditorHeading">Edit Class</h3>
+                <button class="close-circle-btn" onclick="closeModal('classEditorBackdrop')" aria-label="Close">✕</button>
+            </div>
+            <form class="form-stack" onsubmit="saveClassForm(event)">
+                <input type="hidden" id="editClassIdField" value="">
+                <div class="two-col">
+                    <label class="field-label">
+                        Day
+                        <select id="editClassDayField" class="field-input" required>
+                            <option value="Sunday">Sunday</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                        </select>
+                    </label>
+                    <label class="field-label">
+                        Type
+                        <select id="editClassTypeField" class="field-input" required>
+                            <option value="Lecture">Lecture</option>
+                            <option value="Section">Section</option>
+                            <option value="Section / Lab">Section / Lab</option>
+                        </select>
+                    </label>
+                </div>
+                <label class="field-label">
+                    Course Name
+                    <input type="text" id="editClassTitleField" class="field-input" placeholder="e.g. Physics" required>
+                </label>
+                <div class="two-col">
+                    <label class="field-label">
+                        Period
+                        <input type="text" id="editClassPeriodField" class="field-input" placeholder="Period 1" required>
+                    </label>
+                    <label class="field-label">
+                        Room
+                        <input type="text" id="editClassRoomField" class="field-input" placeholder="G202" required>
+                    </label>
+                </div>
+                <div class="two-col">
+                    <label class="field-label">
+                        Start Time
+                        <input type="text" id="editClassStartField" class="field-input" placeholder="09:00" required>
+                    </label>
+                    <label class="field-label">
+                        End Time
+                        <input type="text" id="editClassEndField" class="field-input" placeholder="10:00" required>
+                    </label>
+                </div>
+                <label class="field-label">
+                    Instructor
+                    <input type="text" id="editClassInstructorField" class="field-input" placeholder="Eng. Riham Elsayed" required>
+                </label>
+                <button type="submit" class="submit-btn">Save Class</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="changePinBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'changePinBackdrop')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-title-row">
+                <h3>Change Admin PIN</h3>
+                <button class="close-circle-btn" onclick="closeModal('changePinBackdrop')" aria-label="Close">✕</button>
+            </div>
+            <form class="form-stack" onsubmit="saveNewPin(event)">
+                <label class="field-label">
+                    New PIN
+                    <input type="password" id="newPinField" class="field-input" inputmode="numeric" minlength="4" placeholder="Enter new PIN" required>
+                </label>
+                <label class="field-label">
+                    Confirm PIN
+                    <input type="password" id="confirmPinField" class="field-input" inputmode="numeric" minlength="4" placeholder="Confirm new PIN" required>
+                </label>
+                <p id="pinMismatchNote" class="error-note hidden">PINs do not match.</p>
+                <button type="submit" class="submit-btn">Update PIN</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastPill" class="toast-pill hidden" role="status">Saved</div>
+
+    <script id="embedded-app-state" type="application/json">
+    {
+        "adminPin": "2026",
+        "courses": [
+            {
+                "id": "sun_1",
+                "day": "Sunday",
+                "period": "Period 1",
+                "startTime": "09:00",
+                "endTime": "10:00",
+                "title": "Physics",
+                "type": "Section",
+                "instructor": "Eng. Riham Elsayed",
+                "room": "G202",
+                "symbol": "⚛"
+            },
+            {
+                "id": "sun_2",
+                "day": "Sunday",
+                "period": "Period 4",
+                "startTime": "12:00",
+                "endTime": "01:00",
+                "title": "English",
+                "type": "Section",
+                "instructor": "Eng. Adham",
+                "room": "G104",
+                "symbol": "Aa"
+            },
+            {
+                "id": "sun_3",
+                "day": "Sunday",
+                "period": "Period 5",
+                "startTime": "01:00",
+                "endTime": "02:00",
+                "title": "Application of Math",
+                "type": "Section",
+                "instructor": "Eng. Mohammed Magdy / Eng. Nehal Sobhy",
+                "room": "A308",
+                "symbol": "∑"
+            },
+            {
+                "id": "tue_1",
+                "day": "Tuesday",
+                "period": "Period 3",
+                "startTime": "11:00",
+                "endTime": "12:00",
+                "title": "Physics",
+                "type": "Lecture",
+                "instructor": "Dr. Ahmed Bakr",
+                "room": "G201",
+                "symbol": "⚛"
+            },
+            {
+                "id": "tue_2",
+                "day": "Tuesday",
+                "period": "Period 5",
+                "startTime": "01:00",
+                "endTime": "02:00",
+                "title": "Health & Safety",
+                "type": "Section / Lab",
+                "instructor": "Eng. Ibrahim Ghurab / Eng. Ibrahim Hamdy",
+                "room": "Workshop",
+                "symbol": "⛑"
+            },
+            {
+                "id": "tue_3",
+                "day": "Tuesday",
+                "period": "Period 7",
+                "startTime": "03:00",
+                "endTime": "04:00",
+                "title": "Health & Safety",
+                "type": "Lecture",
+                "instructor": "Dr. Ahmed Swidan",
+                "room": "F Seminar",
+                "symbol": "⛑"
+            },
+            {
+                "id": "wed_1",
+                "day": "Wednesday",
+                "period": "Period 2",
+                "startTime": "10:00",
+                "endTime": "11:00",
+                "title": "Communication Skills",
+                "type": "Section",
+                "instructor": "Eng. Malak Shafik / Eng. Ziad Mohamed",
+                "room": "A307",
+                "symbol": "◎"
+            },
+            {
+                "id": "wed_2",
+                "day": "Wednesday",
+                "period": "Period 3",
+                "startTime": "11:00",
+                "endTime": "12:00",
+                "title": "Technical English",
+                "type": "Lecture",
+                "instructor": "Dr. Sabreen Ahmed",
+                "room": "G201",
+                "symbol": "⌘"
+            },
+            {
+                "id": "wed_3",
+                "day": "Wednesday",
+                "period": "Period 6",
+                "startTime": "02:00",
+                "endTime": "03:00",
+                "title": "Application of Math",
+                "type": "Lecture",
+                "instructor": "Dr. Doaa Roshdy",
+                "room": "G201",
+                "symbol": "∑"
+            },
+            {
+                "id": "thu_1",
+                "day": "Thursday",
+                "period": "Period 3",
+                "startTime": "11:00",
+                "endTime": "12:00",
+                "title": "Mathematics for Technicians",
+                "type": "Lecture",
+                "instructor": "Dr. Muhammed Fawzy",
+                "room": "G202",
+                "symbol": "√x"
+            },
+            {
+                "id": "thu_2",
+                "day": "Thursday",
+                "period": "Period 5",
+                "startTime": "01:00",
+                "endTime": "02:00",
+                "title": "Mathematics",
+                "type": "Section",
+                "instructor": "Eng. Rawan Ibrahim / Eng. Eslam Ahmed",
+                "room": "G207",
+                "symbol": "√x"
+            },
+            {
+                "id": "thu_3",
+                "day": "Thursday",
+                "period": "Period 6",
+                "startTime": "02:00",
+                "endTime": "03:00",
+                "title": "Communication Skills",
+                "type": "Lecture",
+                "instructor": "Dr. Mahmoud Samy",
+                "room": "G205",
+                "symbol": "◎"
+            }
+        ],
+        "assignments": []
+    }
+    </script>
+
+    <script>
+        /* =====================================================================
+           1. SERVICE WORKER & INSTALL PROMPT (NETLIFY READY)
+           ===================================================================== */
+        let deferredInstallPrompt = null;
+        let swRegistration = null;
+
+        function registerNetlifyServiceWorker() {
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                navigator.serviceWorker.register('./sw.js', { scope: './' })
+                    .then(reg => {
+                        swRegistration = reg;
+                        syncStateToServiceWorker();
+                    })
+                    .catch(err => console.warn('SW registration failed:', err));
+            }
+        }
+
+        function isStandaloneApp() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function isIosSafari() {
+            const ua = window.navigator.userAgent;
+            const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isWebkit = /WebKit/i.test(ua) && !/CriOS|FxiOS|OPiOS|EdgiOS/i.test(ua);
+            return isIos && isWebkit && !isStandaloneApp();
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            document.getElementById('installAppBtn')?.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            document.getElementById('installAppBtn')?.classList.add('hidden');
+            showToast('App installed');
+        });
+
+        async function triggerInstallPrompt() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                document.getElementById('installAppBtn')?.classList.add('hidden');
+            } else if (isIosSafari()) {
+                showToast('Tap Share ↑ then Add to Home Screen');
+            }
+        }
+
+        /* =====================================================================
+           2. SMART NOTIFICATIONS (BEFORE LECTURES & 1 DAY BEFORE ASSIGNMENTS)
+           ===================================================================== */
+        const NOTIF_PREFS_KEY = 'mechatronics_g8_notif_prefs';
+        const NOTIFIED_LOG_KEY = 'mechatronics_g8_notified_log';
+
+        let notifPrefs = {
+            enabled: false,
+            lectureLeadMinutes: 30
+        };
+
+        function loadNotifPrefs() {
+            try {
+                const raw = localStorage.getItem(NOTIF_PREFS_KEY);
+                if (raw) {
+                    notifPrefs = { ...notifPrefs, ...JSON.parse(raw) };
+                }
+            } catch {}
+            updateNotifUI();
+        }
+
+        function saveNotifPrefs() {
+            try {
+                localStorage.setItem(NOTIF_PREFS_KEY, JSON.stringify(notifPrefs));
+            } catch {}
+            updateNotifUI();
+            syncStateToServiceWorker();
+        }
+
+        function updateNotifUI() {
+            const isGranted = ('Notification' in window) && Notification.permission === 'granted';
+            const isActive = notifPrefs.enabled && isGranted;
+
+            const masterSwitch = document.getElementById('notifMasterSwitch');
+            if (masterSwitch) masterSwitch.checked = isActive;
+
+            const leadSelect = document.getElementById('lectureLeadSelect');
+            if (leadSelect) leadSelect.value = String(notifPrefs.lectureLeadMinutes || 30);
+
+            const bellBtn = document.getElementById('notifBellBtn');
+            if (bellBtn) bellBtn.classList.toggle('active', isActive);
+
+            const statusEl = document.getElementById('notifPermissionStatus');
+            if (statusEl) {
+                if (!('Notification' in window)) {
+                    statusEl.textContent = 'Notifications not supported on this browser';
+                } else if (Notification.permission === 'denied') {
+                    statusEl.textContent = 'Blocked in browser settings';
+                } else if (isActive) {
+                    statusEl.textContent = `Active (${notifPrefs.lectureLeadMinutes}m before class · 1d before tasks)`;
+                } else {
+                    statusEl.textContent = 'Tap toggle to enable class & task alerts';
+                }
+            }
+        }
+
+        async function toggleNotificationsQuick() {
+            if (!('Notification' in window)) {
+                showToast('Notifications not supported');
+                return;
+            }
+            if (notifPrefs.enabled && Notification.permission === 'granted') {
+                notifPrefs.enabled = false;
+                saveNotifPrefs();
+                showToast('Reminders paused');
+                return;
+            }
+            await handleMasterNotifToggle(true);
+        }
+
+        async function handleMasterNotifToggle(enable) {
+            if (!('Notification' in window)) {
+                showToast('Notifications not supported');
+                return;
+            }
+            if (!enable) {
+                notifPrefs.enabled = false;
+                saveNotifPrefs();
+                showToast('Reminders off');
+                return;
+            }
+
+            let perm = Notification.permission;
+            if (perm === 'default') {
+                perm = await Notification.requestPermission();
+            }
+
+            if (perm === 'granted') {
+                notifPrefs.enabled = true;
+                saveNotifPrefs();
+                showToast('Reminders enabled');
+                checkAndDispatchReminders();
+            } else {
+                notifPrefs.enabled = false;
+                saveNotifPrefs();
+                showToast('Please allow notifications in browser settings');
+            }
+        }
+
+        function updateNotifPrefs() {
+            const val = parseInt(document.getElementById('lectureLeadSelect').value, 10) || 30;
+            notifPrefs.lectureLeadMinutes = val;
+            saveNotifPrefs();
+            showToast(`Lecture alert: ${val} min before`);
+            checkAndDispatchReminders();
+        }
+
+        function fireLocalNotification(title, body, tag) {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            const options = {
+                body,
+                tag,
+                icon: './icon-192.png',
+                badge: './icon-192.png',
+                renotify: false
+            };
+
+            if (swRegistration && swRegistration.showNotification) {
+                swRegistration.showNotification(title, options).catch(() => {
+                    new Notification(title, options);
+                });
+            } else {
+                new Notification(title, options);
+            }
+        }
+
+        function sendTestNotification() {
+            if (!('Notification' in window)) {
+                showToast('Notifications not supported');
+                return;
+            }
+            if (Notification.permission !== 'granted') {
+                handleMasterNotifToggle(true).then(() => {
+                    if (Notification.permission === 'granted') {
+                        fireLocalNotification('Mechatronics · Group 8', 'Notifications are working properly!', 'test-alert');
+                    }
+                });
+                return;
+            }
+            fireLocalNotification('Mechatronics · Group 8', 'Notifications are working properly!', 'test-alert');
+            showToast('Test notification sent');
+        }
+
+        function getNotifiedLog() {
+            try {
+                return JSON.parse(localStorage.getItem(NOTIFIED_LOG_KEY) || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function markAsNotified(key) {
+            const log = getNotifiedLog();
+            log[key] = Date.now();
+            // Prune entries older than 7 days
+            const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+            Object.keys(log).forEach(k => {
+                if (log[k] < cutoff) delete log[k];
+            });
+            try {
+                localStorage.setItem(NOTIFIED_LOG_KEY, JSON.stringify(log));
+            } catch {}
+        }
+
+        function checkAndDispatchReminders() {
+            if (!notifPrefs.enabled || !('Notification' in window) || Notification.permission !== 'granted') return;
+
+            const now = new Date();
+            const todayName = FULL_DAYS[now.getDay()];
+            const todayDateStr = now.toISOString().slice(0, 10);
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            const lead = notifPrefs.lectureLeadMinutes || 30;
+            const log = getNotifiedLog();
+
+            // 1. Check today's lectures/sections
+            state.courses
+                .filter(c => c.day === todayName)
+                .forEach(course => {
+                    const startMins = universityTimeToMinutes(course.startTime);
+                    const diff = startMins - nowMins;
+                    // Fire if within [0, lead] minutes before start
+                    if (diff > 0 && diff <= lead) {
+                        const alertKey = `cls_${course.id}_${todayDateStr}`;
+                        if (!log[alertKey]) {
+                            fireLocalNotification(
+                                `Upcoming ${course.type}: ${course.title}`,
+                                `Starts in ${diff} min (${course.startTime}) · Room ${course.room}`,
+                                alertKey
+                            );
+                            markAsNotified(alertKey);
+                        }
+                    }
+                });
+
+            // 2. Check assignments due within 24 hours (1 day before)
+            const nowMs = now.getTime();
+            const oneDayMs = 24 * 60 * 60 * 1000;
+
+            state.assignments
+                .filter(a => !a.done && a.dueTimestamp)
+                .forEach(task => {
+                    const msUntilDue = task.dueTimestamp - nowMs;
+                    if (msUntilDue > 0 && msUntilDue <= oneDayMs) {
+                        const alertKey = `task_1d_${task.id}`;
+                        if (!log[alertKey]) {
+                            const hoursLeft = Math.max(1, Math.round(msUntilDue / (60 * 60 * 1000)));
+                            fireLocalNotification(
+                                `Assignment Due Soon: ${task.title}`,
+                                `${task.subject} · Due in ~${hoursLeft}h (${task.dueDate})`,
+                                alertKey
+                            );
+                            markAsNotified(alertKey);
+                        }
+                    }
+                });
+        }
+
+        function syncStateToServiceWorker() {
+            if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+                navigator.serviceWorker.controller.postMessage({
+                    type: 'SYNC_SCHEDULE_DATA',
+                    payload: {
+                        courses: state.courses,
+                        assignments: state.assignments,
+                        notifPrefs
+                    }
+                });
+            }
+        }
+
+        /* =====================================================================
+           3. STATE PERSISTENCE
+           ===================================================================== */
+        const STORAGE_KEY = 'mechatronics_g8_v5';
+        const FULL_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const SHORT_DAYS_SINGLE = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+        let state = {
+            adminPin: '2026',
+            courses: [],
+            assignments: []
+        };
+
+        let activeView = 'Schedule';
+        let selectedDayIndex = new Date().getDay();
+        let scheduleTypeFilter = 'All';
+        let assignmentFilter = 'pending';
+        let isAdminUnlocked = false;
+        let selectedActionCourseId = null;
+
+        function loadState() {
+            const embedded = JSON.parse(document.getElementById('embedded-app-state').textContent);
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = {
+                        adminPin: parsed.adminPin || embedded.adminPin || '2026',
+                        courses: Array.isArray(parsed.courses) ? parsed.courses : embedded.courses,
+                        assignments: Array.isArray(parsed.assignments) ? parsed.assignments : embedded.assignments
+                    };
+                } else {
+                    state = embedded;
+                    saveState(false);
+                }
+            } catch {
+                state = embedded;
+            }
+        }
+
+        function saveState(showFeedback = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                document.getElementById('embedded-app-state').textContent = JSON.stringify(state, null, 4);
+                syncStateToServiceWorker();
+                if (showFeedback) showToast('Saved');
+            } catch {
+                showToast('Unable to save');
+            }
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toastPill');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+
+        /* =====================================================================
+           4. DATE & ACTIVE/NEXT CLASS CALCULATION
+           ===================================================================== */
+        function getWeekDates() {
+            const now = new Date();
+            const todayIdx = now.getDay();
+            const sunday = new Date(now);
+            sunday.setDate(now.getDate() - todayIdx);
+
+            return Array.from({ length: 7 }, (_, i) => {
+                const d = new Date(sunday);
+                d.setDate(sunday.getDate() + i);
+                return {
+                    dayIndex: i,
+                    singleLetter: SHORT_DAYS_SINGLE[i],
+                    fullName: FULL_DAYS[i],
+                    shortWeekday: d.toLocaleDateString('en-US', { weekday: 'short' }),
+                    dateNum: d.getDate(),
+                    monthYear: d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+                    isToday: i === todayIdx
+                };
+            });
+        }
+
+        function universityTimeToMinutes(timeStr) {
+            const parts = String(timeStr).trim().split(':');
+            if (parts.length < 2) return 0;
+            let h = parseInt(parts[0], 10);
+            const m = parseInt(parts[1], 10) || 0;
+            if (h >= 1 && h <= 6) h += 12;
+            return h * 60 + m;
+        }
+
+        function getHighlightedCourseId(dayCourses, isToday) {
+            if (!dayCourses.length) return null;
+            if (!isToday) return dayCourses[0].id;
+
+            const now = new Date();
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+
+            const ongoing = dayCourses.find(c => {
+                const s = universityTimeToMinutes(c.startTime);
+                const e = universityTimeToMinutes(c.endTime);
+                return nowMins >= s && nowMins < e;
+            });
+            if (ongoing) return ongoing.id;
+
+            const upcoming = dayCourses.find(c => universityTimeToMinutes(c.startTime) > nowMins);
+            if (upcoming) return upcoming.id;
+
+            return dayCourses[0].id;
+        }
+
+        /* =====================================================================
+           5. NAVIGATION SWITCHING
+           ===================================================================== */
+        function switchView(viewName) {
+            activeView = viewName;
+
+            document.getElementById('viewSchedule').classList.toggle('hidden', viewName !== 'Schedule');
+            document.getElementById('viewAssignments').classList.toggle('hidden', viewName !== 'Assignments');
+            document.getElementById('viewAdmin').classList.toggle('hidden', viewName !== 'Admin');
+
+            document.getElementById('navScheduleBtn').classList.toggle('active', viewName === 'Schedule');
+            document.getElementById('navAssignmentsBtn').classList.toggle('active', viewName === 'Assignments');
+            document.getElementById('navAdminBtn').classList.toggle('active', viewName === 'Admin');
+
+            if (viewName === 'Schedule') renderScheduleView();
+            if (viewName === 'Assignments') renderAssignmentsView();
+            if (viewName === 'Admin') renderAdminView();
+        }
+
+        /* =====================================================================
+           6. RENDER SCHEDULE VIEW
+           ===================================================================== */
+        function selectDay(dayIndex) {
+            selectedDayIndex = dayIndex;
+            renderScheduleView();
+        }
+
+        function jumpToToday() {
+            selectedDayIndex = new Date().getDay();
+            scheduleTypeFilter = 'All';
+            renderScheduleView();
+        }
+
+        function toggleScheduleTypeFilter() {
+            if (scheduleTypeFilter === 'All') scheduleTypeFilter = 'Lecture';
+            else if (scheduleTypeFilter === 'Lecture') scheduleTypeFilter = 'Section';
+            else scheduleTypeFilter = 'All';
+            renderScheduleView();
+            showToast(`Filter: ${scheduleTypeFilter}`);
+        }
+
+        function renderScheduleView() {
+            const week = getWeekDates();
+            const activeDay = week[selectedDayIndex] || week[new Date().getDay()];
+
+            document.getElementById('heroDayNumber').textContent = activeDay.dateNum;
+            document.getElementById('heroWeekday').textContent = activeDay.shortWeekday;
+            document.getElementById('heroMonthYear').textContent = activeDay.monthYear;
+
+            const strip = document.getElementById('weekStripContainer');
+            strip.innerHTML = '';
+            week.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = item.dayIndex === selectedDayIndex ? 'day-pill selected' : 'day-pill';
+                btn.onclick = () => selectDay(item.dayIndex);
+                btn.innerHTML = `
+                    <span>${item.singleLetter}</span>
+                    <strong class="tabular">${item.dateNum}</strong>
+                `;
+                strip.appendChild(btn);
+            });
+
+            let dayCourses = state.courses
+                .filter(c => c.day === activeDay.fullName)
+                .sort((a, b) => universityTimeToMinutes(a.startTime) - universityTimeToMinutes(b.startTime));
+
+            if (scheduleTypeFilter !== 'All') {
+                dayCourses = dayCourses.filter(c => c.type.toLowerCase().includes(scheduleTypeFilter.toLowerCase()));
+            }
+
+            document.getElementById('courseHeaderLabel').textContent =
+                scheduleTypeFilter === 'All' ? 'Course' : `Course (${scheduleTypeFilter}s)`;
+
+            const timeline = document.getElementById('scheduleTimelineContainer');
+            timeline.innerHTML = '';
+
+            if (dayCourses.length === 0) {
+                timeline.innerHTML = `
+                    <div class="day-off-card">
+                        <div class="day-off-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="17" rx="3" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </div>
+                        <h3>Day Off</h3>
+                        <p>No classes scheduled for ${escapeHtml(activeDay.fullName)}.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const highlightedId = getHighlightedCourseId(dayCourses, activeDay.isToday);
+
+            dayCourses.forEach(course => {
+                const isHighlighted = course.id === highlightedId;
+                const pendingTasks = state.assignments.filter(a => a.subject === course.title && !a.done).length;
+                const initials = getInitials(course.instructor);
+
+                const row = document.createElement('div');
+                row.className = 'timeline-row';
+                row.innerHTML = `
+                    <div class="timeline-time-cell tabular">
+                        <span class="timeline-start">${escapeHtml(course.startTime)}</span>
+                        <span class="timeline-end">${escapeHtml(course.endTime)}</span>
+                    </div>
+                    <div class="timeline-card-cell">
+                        <article class="course-card ${isHighlighted ? 'active-card' : ''}">
+                            <div class="card-top-row">
+                                <div>
+                                    <h3 class="card-title">${escapeHtml(course.title)}</h3>
+                                    <p class="card-subtitle">${escapeHtml(course.type)} · ${escapeHtml(course.period)}</p>
+                                </div>
+                                <button class="card-dots-btn" onclick="openCourseActionSheet('${course.id}')" aria-label="Course options">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                        <circle cx="12" cy="5" r="2" />
+                                        <circle cx="12" cy="12" r="2" />
+                                        <circle cx="12" cy="19" r="2" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="card-meta-list">
+                                <div class="card-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                    <span>${escapeHtml(course.room)}</span>
+                                </div>
+                                <div class="card-meta-item">
+                                    <span class="instructor-badge">${escapeHtml(initials)}</span>
+                                    <span>${escapeHtml(course.instructor)}</span>
+                                </div>
+                            </div>
+                            ${pendingTasks > 0 ? `
+                                <div class="card-task-pill">
+                                    <span>${pendingTasks} ${pendingTasks === 1 ? 'assignment' : 'assignments'}</span>
+                                </div>
+                            ` : ''}
+                        </article>
+                    </div>
+                `;
+                timeline.appendChild(row);
+            });
+        }
+
+        /* =====================================================================
+           7. ASSIGNMENTS TAB & CRUD
+           ===================================================================== */
+        function setAssignmentFilter(filter) {
+            assignmentFilter = filter;
+            document.getElementById('segPendingBtn').classList.toggle('active', filter === 'pending');
+            document.getElementById('segCompletedBtn').classList.toggle('active', filter === 'completed');
+            renderAssignmentsView();
+        }
+
+        function renderAssignmentsView() {
+            const pendingCount = state.assignments.filter(a => !a.done).length;
+            document.getElementById('assignmentsCountSubtitle').textContent =
+                `${pendingCount} pending ${pendingCount === 1 ? 'task' : 'tasks'}`;
+
+            const filtered = state.assignments.filter(a =>
+                assignmentFilter === 'pending' ? !a.done : a.done
+            );
+
+            const container = document.getElementById('assignmentsListContainer');
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="day-off-card">
+                        <h3>${assignmentFilter === 'pending' ? 'All caught up' : 'No completed tasks yet'}</h3>
+                        <p>${assignmentFilter === 'pending' ? 'Tap + New to add a Group 8 assignment.' : 'Checked assignments appear here.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(task => {
+                container.appendChild(createTaskCardElement(task));
+            });
+        }
+
+        function createTaskCardElement(task) {
+            const card = document.createElement('div');
+            card.className = task.done ? 'task-card done' : 'task-card';
+            card.innerHTML = `
+                <button class="task-check-btn" onclick="toggleTaskDone('${task.id}')" aria-label="Toggle completed">
+                    ${task.done ? '✓' : ''}
+                </button>
+                <div class="task-body">
+                    <h4>${escapeHtml(task.title)}</h4>
+                    <div class="task-meta">${escapeHtml(task.subject)} · Due ${escapeHtml(task.dueDate)}</div>
+                    ${task.notes ? `<div class="task-notes">${escapeHtml(task.notes)}</div>` : ''}
+                </div>
+                <button class="task-del-btn" onclick="deleteTask('${task.id}')" aria-label="Delete task">✕</button>
+            `;
+            return card;
+        }
+
+        function openNewAssignmentModal(preselectSubject = '') {
+            const select = document.getElementById('taskSubjectSelect');
+            const subjects = Array.from(new Set(state.courses.map(c => c.title)));
+            select.innerHTML = '';
+            subjects.forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                select.appendChild(opt);
+            });
+            if (preselectSubject && subjects.includes(preselectSubject)) {
+                select.value = preselectSubject;
+            }
+
+            // Default due date: 2 days from now at 09:00 AM
+            const defaultDue = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
+            defaultDue.setHours(9, 0, 0, 0);
+            const tzOffset = defaultDue.getTimezoneOffset() * 60000;
+            const localISO = new Date(defaultDue.getTime() - tzOffset).toISOString().slice(0, 16);
+
+            document.getElementById('taskTitleInput').value = '';
+            document.getElementById('taskDueInput').value = localISO;
+            document.getElementById('taskNotesInput').value = '';
+            openModal('newAssignmentBackdrop');
+        }
+
+        function formatDueDateDisplay(isoValue) {
+            const d = new Date(isoValue);
+            if (isNaN(d.getTime())) return isoValue;
+            return d.toLocaleString('en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function saveNewAssignment(event) {
+            event.preventDefault();
+            const title = document.getElementById('taskTitleInput').value.trim();
+            const subject = document.getElementById('taskSubjectSelect').value;
+            const dueRaw = document.getElementById('taskDueInput').value.trim();
+            const notes = document.getElementById('taskNotesInput').value.trim();
+            if (!title || !dueRaw) return;
+
+            const dueParsed = new Date(dueRaw);
+            const dueTimestamp = isNaN(dueParsed.getTime()) ? null : dueParsed.getTime();
+            const dueDateFormatted = dueTimestamp ? formatDueDateDisplay(dueRaw) : dueRaw;
+
+            state.assignments.unshift({
+                id: 'task_' + Date.now(),
+                title,
+                subject,
+                dueDate: dueDateFormatted,
+                dueTimestamp,
+                notes,
+                done: false
+            });
+
+            saveState(true);
+            closeModal('newAssignmentBackdrop');
+            renderScheduleView();
+            renderAssignmentsView();
+            checkAndDispatchReminders();
+        }
+
+        function toggleTaskDone(taskId) {
+            const item = state.assignments.find(a => a.id === taskId);
+            if (!item) return;
+            item.done = !item.done;
+            saveState(false);
+            renderScheduleView();
+            renderAssignmentsView();
+        }
+
+        function deleteTask(taskId) {
+            state.assignments = state.assignments.filter(a => a.id !== taskId);
+            saveState(true);
+            renderScheduleView();
+            renderAssignmentsView();
+        }
+
+        /* =====================================================================
+           8. COURSE THREE-DOTS ACTION SHEET
+           ===================================================================== */
+        function openCourseActionSheet(courseId) {
+            const course = state.courses.find(c => c.id === courseId);
+            if (!course) return;
+            selectedActionCourseId = courseId;
+
+            document.getElementById('actionSheetCourseTitle').textContent = course.title;
+            document.getElementById('actionEditClassBtn').classList.toggle('hidden', !isAdminUnlocked);
+            document.getElementById('actionDeleteClassBtn').classList.toggle('hidden', !isAdminUnlocked);
+            document.getElementById('actionAdminHint').classList.toggle('hidden', isAdminUnlocked);
+
+            openModal('courseActionBackdrop');
+        }
+
+        function actionAddAssignmentForCourse() {
+            const course = state.courses.find(c => c.id === selectedActionCourseId);
+            closeModal('courseActionBackdrop');
+            openNewAssignmentModal(course ? course.title : '');
+        }
+
+        function actionEditSelectedCourse() {
+            const id = selectedActionCourseId;
+            closeModal('courseActionBackdrop');
+            openClassEditorModal(id);
+        }
+
+        function actionDeleteSelectedCourse() {
+            if (!isAdminUnlocked || !selectedActionCourseId) return;
+            state.courses = state.courses.filter(c => c.id !== selectedActionCourseId);
+            saveState(true);
+            closeModal('courseActionBackdrop');
+            renderScheduleView();
+            renderAdminView();
+        }
+
+        /* =====================================================================
+           9. ADMIN & BACKUP VIEW
+           ===================================================================== */
+        function unlockAdminWithPin(event) {
+            event.preventDefault();
+            const entered = document.getElementById('pinUnlockField').value;
+            if (entered === state.adminPin) {
+                isAdminUnlocked = true;
+                document.getElementById('pinWrongText').classList.add('hidden');
+                document.getElementById('pinUnlockField').value = '';
+                renderAdminView();
+                renderScheduleView();
+                showToast('Admin unlocked');
+            } else {
+                document.getElementById('pinWrongText').classList.remove('hidden');
+            }
+        }
+
+        function lockAdmin() {
+            isAdminUnlocked = false;
+            renderAdminView();
+            renderScheduleView();
+            showToast('Admin locked');
+        }
+
+        function renderAdminView() {
+            updateNotifUI();
+            document.getElementById('adminLockedPanel').classList.toggle('hidden', isAdminUnlocked);
+            document.getElementById('adminUnlockedPanel').classList.toggle('hidden', !isAdminUnlocked);
+            document.getElementById('adminLockHeaderBtn').classList.toggle('hidden', !isAdminUnlocked);
+
+            if (!isAdminUnlocked) return;
+
+            const listEl = document.getElementById('adminClassesList');
+            listEl.innerHTML = '';
+
+            state.courses.forEach(cls => {
+                const item = document.createElement('div');
+                item.className = 'admin-class-item';
+                item.innerHTML = `
+                    <div class="admin-class-info">
+                        <strong>${escapeHtml(cls.title)} (${escapeHtml(cls.type)})</strong>
+                        <span>${escapeHtml(cls.day)} · ${escapeHtml(cls.startTime)}–${escapeHtml(cls.endTime)} · ${escapeHtml(cls.room)}</span>
+                    </div>
+                    <button class="minimal-add-btn" onclick="openClassEditorModal('${cls.id}')">Edit</button>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function openClassEditorModal(courseId = '') {
+            if (!isAdminUnlocked) return;
+            if (courseId) {
+                const cls = state.courses.find(c => c.id === courseId);
+                if (!cls) return;
+                document.getElementById('classEditorHeading').textContent = 'Edit Class';
+                document.getElementById('editClassIdField').value = cls.id;
+                document.getElementById('editClassDayField').value = cls.day;
+                document.getElementById('editClassTypeField').value = cls.type;
+                document.getElementById('editClassTitleField').value = cls.title;
+                document.getElementById('editClassPeriodField').value = cls.period;
+                document.getElementById('editClassRoomField').value = cls.room;
+                document.getElementById('editClassStartField').value = cls.startTime;
+                document.getElementById('editClassEndField').value = cls.endTime;
+                document.getElementById('editClassInstructorField').value = cls.instructor;
+            } else {
+                document.getElementById('classEditorHeading').textContent = 'Add Class';
+                document.getElementById('editClassIdField').value = '';
+                document.getElementById('editClassDayField').value = FULL_DAYS[selectedDayIndex] || 'Sunday';
+                document.getElementById('editClassTypeField').value = 'Lecture';
+                document.getElementById('editClassTitleField').value = '';
+                document.getElementById('editClassPeriodField').value = 'Period 1';
+                document.getElementById('editClassRoomField').value = '';
+                document.getElementById('editClassStartField').value = '09:00';
+                document.getElementById('editClassEndField').value = '10:00';
+                document.getElementById('editClassInstructorField').value = '';
+            }
+            openModal('classEditorBackdrop');
+        }
+
+        function saveClassForm(event) {
+            event.preventDefault();
+            if (!isAdminUnlocked) return;
+
+            const editId = document.getElementById('editClassIdField').value;
+            const existing = editId ? state.courses.find(c => c.id === editId) : null;
+
+            const updatedObj = {
+                id: editId || 'cls_' + Date.now(),
+                day: document.getElementById('editClassDayField').value,
+                type: document.getElementById('editClassTypeField').value,
+                title: document.getElementById('editClassTitleField').value.trim(),
+                period: document.getElementById('editClassPeriodField').value.trim(),
+                room: document.getElementById('editClassRoomField').value.trim(),
+                startTime: document.getElementById('editClassStartField').value.trim(),
+                endTime: document.getElementById('editClassEndField').value.trim(),
+                instructor: document.getElementById('editClassInstructorField').value.trim(),
+                symbol: existing ? existing.symbol : '✦'
+            };
+
+            if (editId) {
+                const idx = state.courses.findIndex(c => c.id === editId);
+                if (idx !== -1) state.courses[idx] = updatedObj;
+            } else {
+                state.courses.push(updatedObj);
+            }
+
+            selectedDayIndex = FULL_DAYS.indexOf(updatedObj.day);
+            saveState(true);
+            closeModal('classEditorBackdrop');
+            renderScheduleView();
+            renderAdminView();
+        }
+
+        function openChangePinModal() {
+            document.getElementById('newPinField').value = '';
+            document.getElementById('confirmPinField').value = '';
+            document.getElementById('pinMismatchNote').classList.add('hidden');
+            openModal('changePinBackdrop');
+        }
+
+        function saveNewPin(event) {
+            event.preventDefault();
+            const p1 = document.getElementById('newPinField').value;
+            const p2 = document.getElementById('confirmPinField').value;
+            if (p1 !== p2) {
+                document.getElementById('pinMismatchNote').classList.remove('hidden');
+                return;
+            }
+            state.adminPin = p1;
+            saveState(true);
+            closeModal('changePinBackdrop');
+            showToast('PIN updated');
+        }
+
+        function exportStandaloneHtml() {
+            const wasUnlocked = isAdminUnlocked;
+            if (wasUnlocked) {
+                isAdminUnlocked = false;
+                renderAdminView();
+                renderScheduleView();
+            }
+
+            document.getElementById('embedded-app-state').textContent = JSON.stringify(state, null, 4);
+            const htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+            if (wasUnlocked) {
+                isAdminUnlocked = true;
+                renderAdminView();
+                renderScheduleView();
+            }
+
+            downloadBlob(new Blob([htmlDoc], { type: 'text/html;charset=utf-8' }), 'index.html');
+            showToast('Exported index.html');
+        }
+
+        function exportJsonFile() {
+            const jsonStr = JSON.stringify(state, null, 2);
+            downloadBlob(new Blob([jsonStr], { type: 'application/json' }), 'mechatronics_g8_backup.json');
+            showToast('JSON exported');
+        }
+
+        function importJsonFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (Array.isArray(parsed.courses)) {
+                        state = {
+                            adminPin: parsed.adminPin || state.adminPin,
+                            courses: parsed.courses,
+                            assignments: Array.isArray(parsed.assignments) ? parsed.assignments : []
+                        };
+                        saveState(true);
+                        renderScheduleView();
+                        renderAssignmentsView();
+                        renderAdminView();
+                        showToast('Backup restored');
+                    } else {
+                        showToast('Invalid JSON file');
+                    }
+                } catch {
+                    showToast('Failed to read JSON');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function downloadBlob(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        /* =====================================================================
+           10. HELPERS & INITIALIZATION
+           ===================================================================== */
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function closeBackdrop(event, id) {
+            if (event.target.id === id) closeModal(id);
+        }
+
+        function getInitials(name) {
+            const cleaned = String(name).replace(/^(Dr\.|Eng\.)\s*/i, '').trim();
+            const parts = cleaned.split(/\s+/);
+            return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'G8';
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            registerNetlifyServiceWorker();
+            if (isIosSafari()) {
+                document.getElementById('installAppBtn')?.classList.remove('hidden');
+            }
+            loadState();
+            loadNotifPrefs();
+            renderScheduleView();
+            checkAndDispatchReminders();
+            setInterval(() => {
+                renderScheduleView();
+                checkAndDispatchReminders();
+            }, 60000);
+        });
+    </script>
+</body>
+</html>
