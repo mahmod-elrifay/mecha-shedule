@@ -10,7 +10,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Group 8">
     <meta name="application-name" content="Group 8">
-    <meta name="theme-color" content="#F7F7F6">
+    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
     <meta name="format-detection" content="telephone=no">
 
     <title>Mechatronics · Group 8</title>
@@ -21,28 +22,110 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
 
     <style>
+        /* =====================================================================
+           iOS HIG DYNAMIC SEMANTIC COLOR SYSTEM (LIGHT & DARK MODE)
+           ===================================================================== */
         :root {
             --font-native: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
-            --bg-outer: #ECECEB;
-            --bg-canvas: #F7F7F6;
-            --surface-sheet: #FFFFFF;
-            --surface-card: #F4F5F6;
-            --surface-card-alt: #EFEFEF;
-            --text-primary: #1A1D1F;
-            --text-secondary: #7C828D;
-            --text-muted: #A3A8B2;
-            --border-subtle: #EDEDEC;
-            --accent: #1C2541;
-            --accent-dark: #11172A;
-            --accent-soft: #E8ECF4;
-            --danger: #E04F5F;
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
 
+            /* Apple Semantic Backgrounds (Light Mode) */
+            --systemBackground: #FFFFFF;
+            --secondarySystemBackground: #F2F2F7;
+            --tertiarySystemBackground: #FFFFFF;
+            --systemGroupedBackground: #F2F2F7;
+            --secondarySystemGroupedBackground: #FFFFFF;
+            --tertiarySystemGroupedBackground: #F2F2F7;
+
+            /* Apple Semantic Labels (Light Mode) */
+            --label: #000000;
+            --secondaryLabel: rgba(60, 60, 67, 0.72);
+            --tertiaryLabel: rgba(60, 60, 67, 0.42);
+            --quaternaryLabel: rgba(60, 60, 67, 0.22);
+
+            /* Apple Semantic Fills, Grays & Separators (Light Mode) */
+            --systemFill: rgba(120, 120, 128, 0.20);
+            --secondarySystemFill: rgba(120, 120, 128, 0.16);
+            --tertiarySystemFill: rgba(118, 118, 128, 0.12);
+            --systemGray: #8E8E93;
+            --systemGray5: #E5E5EA;
+            --systemGray6: #F2F2F7;
+            --separator: rgba(60, 60, 67, 0.18);
+            --opaqueSeparator: #C6C6C8;
+
+            /* Adaptive Brand & Semantic Accents (Light Mode) */
+            --brandAccent: #1C2541;
+            --brandAccentForeground: #FFFFFF;
+            --brandAccentSoft: rgba(28, 37, 65, 0.10);
+            --systemOrange: #FF9500;
+            --systemOrangeSoft: rgba(255, 149, 0, 0.14);
+            --systemRed: #FF3B30;
+            --systemRedSoft: rgba(255, 59, 48, 0.12);
+            --systemGreen: #34C759;
+
+            /* Elevation & Materials */
+            --sheetShadow: 0 -4px 24px rgba(0, 0, 0, 0.04);
+            --navMaterial: rgba(255, 255, 255, 0.86);
+            --navShadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            --backdropScrim: rgba(0, 0, 0, 0.38);
+
             font-family: var(--font-native);
-            color: var(--text-primary);
-            background-color: var(--bg-canvas);
+            color: var(--label);
+            background-color: var(--systemGroupedBackground);
             font-synthesis: none;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                /* Apple Semantic Backgrounds (Dark Mode - Elevated Surfaces) */
+                --systemBackground: #000000;
+                --secondarySystemBackground: #1C1C1E;
+                --tertiarySystemBackground: #2C2C2E;
+                --systemGroupedBackground: #000000;
+                --secondarySystemGroupedBackground: #1C1C1E;
+                --tertiarySystemGroupedBackground: #2C2C2E;
+
+                /* Apple Semantic Labels (Dark Mode) */
+                --label: #FFFFFF;
+                --secondaryLabel: rgba(235, 235, 245, 0.72);
+                --tertiaryLabel: rgba(235, 235, 245, 0.45);
+                --quaternaryLabel: rgba(235, 235, 245, 0.24);
+
+                /* Apple Semantic Fills, Grays & Separators (Dark Mode) */
+                --systemFill: rgba(120, 120, 128, 0.36);
+                --secondarySystemFill: rgba(120, 120, 128, 0.32);
+                --tertiarySystemFill: rgba(118, 118, 128, 0.24);
+                --systemGray: #8E8E93;
+                --systemGray5: #2C2C2E;
+                --systemGray6: #1C1C1E;
+                --separator: rgba(84, 84, 88, 0.55);
+                --opaqueSeparator: #38383A;
+
+                /* Adaptive Desaturated Brand & Semantic Accents (Dark Mode) */
+                --brandAccent: #6C8AE4;
+                --brandAccentForeground: #0B1120;
+                --brandAccentSoft: rgba(108, 138, 228, 0.18);
+                --systemOrange: #FF9F0A;
+                --systemOrangeSoft: rgba(255, 159, 10, 0.18);
+                --systemRed: #FF453A;
+                --systemRedSoft: rgba(255, 69, 58, 0.18);
+                --systemGreen: #30D158;
+
+                /* Elevation & Materials */
+                --sheetShadow: 0 -1px 0 var(--separator);
+                --navMaterial: rgba(28, 28, 30, 0.84);
+                --navShadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+                --backdropScrim: rgba(0, 0, 0, 0.62);
+            }
+        }
+
+        /* Accessibility: Increase Contrast Support */
+        @media (prefers-contrast: more) {
+            :root {
+                --secondaryLabel: var(--label);
+                --separator: var(--opaqueSeparator);
+            }
         }
 
         * {
@@ -55,8 +138,8 @@
             margin: 0;
             padding: 0;
             min-height: 100dvh;
-            background-color: var(--bg-canvas);
-            color: var(--text-primary);
+            background-color: var(--systemGroupedBackground);
+            color: var(--label);
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
@@ -80,9 +163,14 @@
 
         body { width: 100%; min-height: 100dvh; }
         .mobile-frame {
-            width: 100%; max-width: none; min-height: 100dvh;
-            background-color: var(--bg-canvas); display: flex;
-            flex-direction: column; position: relative; overflow-x: hidden;
+            width: 100%;
+            max-width: none;
+            min-height: 100dvh;
+            background-color: var(--systemGroupedBackground);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
         }
 
         .view-pane {
@@ -94,12 +182,13 @@
 
         .white-sheet {
             flex: 1;
-            background-color: var(--surface-sheet);
+            background-color: var(--secondarySystemGroupedBackground);
             border-radius: 32px 32px 0 0;
-            padding: 20px 20px calc(92px + var(--safe-bottom));
-            box-shadow: 0 -4px 24px rgba(26, 29, 31, 0.03);
+            padding: 20px 20px calc(98px + var(--safe-bottom));
+            box-shadow: var(--sheetShadow);
         }
 
+        /* Top Headers */
         .schedule-top-header {
             padding: 6px 24px 22px;
             display: flex;
@@ -119,7 +208,7 @@
             font-weight: 800;
             line-height: 1;
             letter-spacing: -1.5px;
-            color: var(--text-primary);
+            color: var(--label);
         }
 
         .date-hero-meta {
@@ -131,13 +220,13 @@
         .date-hero-weekday {
             font-size: 14px;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--secondaryLabel);
         }
 
         .date-hero-month {
             font-size: 14px;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--tertiaryLabel);
         }
 
         .header-actions {
@@ -150,16 +239,16 @@
             padding: 9px 14px;
             border: 0;
             border-radius: 12px;
-            background-color: var(--accent-soft);
-            color: var(--accent);
+            background-color: var(--brandAccentSoft);
+            color: var(--brandAccent);
             font-size: 13px;
             font-weight: 700;
             transition: transform 0.14s ease, opacity 0.14s ease;
         }
 
         .today-pill-btn.install-btn {
-            background-color: var(--accent);
-            color: #FFFFFF;
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
         }
 
         .icon-pill-btn {
@@ -167,31 +256,33 @@
             height: 36px;
             border: 0;
             border-radius: 12px;
-            background-color: var(--accent-soft);
-            color: var(--accent);
+            background-color: var(--brandAccentSoft);
+            color: var(--brandAccent);
             display: grid;
             place-items: center;
             transition: transform 0.14s ease, background-color 0.14s ease;
         }
 
         .icon-pill-btn.active {
-            background-color: var(--accent);
-            color: #FFFFFF;
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
         }
 
         .today-pill-btn:active, .icon-pill-btn:active {
             transform: scale(0.96);
         }
 
+        /* Week Strip */
         .week-strip {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
             gap: 4px;
             padding-bottom: 18px;
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 0.5px solid var(--separator);
         }
 
         .day-pill {
+            position: relative;
             height: 62px;
             border: 0;
             border-radius: 14px;
@@ -207,24 +298,38 @@
         .day-pill span {
             font-size: 11px;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--tertiaryLabel);
         }
 
         .day-pill strong {
             font-size: 15px;
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--label);
         }
 
         .day-pill.selected {
-            background-color: var(--accent);
+            background-color: var(--brandAccent);
         }
 
         .day-pill.selected span,
         .day-pill.selected strong {
-            color: #FFFFFF;
+            color: var(--brandAccentForeground);
         }
 
+        .day-pill-dot {
+            position: absolute;
+            bottom: 6px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--systemOrange);
+        }
+
+        .day-pill.selected .day-pill-dot {
+            background-color: var(--brandAccentForeground);
+        }
+
+        /* Timeline Column Headers & Rows */
         .timeline-col-headers {
             display: grid;
             grid-template-columns: 68px 1fr;
@@ -235,7 +340,7 @@
         .timeline-col-headers span {
             font-size: 13px;
             font-weight: 600;
-            color: var(--text-muted);
+            color: var(--tertiaryLabel);
         }
 
         .course-col-header-right {
@@ -251,14 +356,14 @@
             border: 0;
             border-radius: 8px;
             background: transparent;
-            color: var(--text-muted);
+            color: var(--secondaryLabel);
             display: grid;
             place-items: center;
         }
 
         .sort-filter-btn:hover {
-            background-color: var(--surface-card);
-            color: var(--text-primary);
+            background-color: var(--tertiarySystemFill);
+            color: var(--label);
         }
 
         .timeline-list {
@@ -275,7 +380,7 @@
         .timeline-time-cell {
             padding-top: 6px;
             padding-right: 12px;
-            border-right: 1px solid var(--border-subtle);
+            border-right: 0.5px solid var(--separator);
             display: flex;
             flex-direction: column;
             gap: 4px;
@@ -284,13 +389,13 @@
         .timeline-start {
             font-size: 14px;
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--label);
         }
 
         .timeline-end {
             font-size: 13px;
             font-weight: 500;
-            color: var(--text-muted);
+            color: var(--tertiaryLabel);
         }
 
         .timeline-card-cell {
@@ -298,13 +403,14 @@
             padding-bottom: 16px;
         }
 
+        /* Elevated Course & Exam Cards */
         .course-card {
             position: relative;
             overflow: hidden;
             border-radius: 20px;
             padding: 18px;
-            background-color: var(--surface-card);
-            color: var(--text-primary);
+            background-color: var(--tertiarySystemGroupedBackground);
+            color: var(--label);
             transition: transform 0.16s ease;
         }
 
@@ -316,17 +422,21 @@
             width: 82px;
             height: 82px;
             border-radius: 0 0 0 64px;
-            background-color: rgba(26, 29, 31, 0.04);
+            background-color: var(--tertiarySystemFill);
             pointer-events: none;
         }
 
         .course-card.active-card {
-            background-color: var(--accent);
-            color: #FFFFFF;
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
         }
 
         .course-card.active-card::before {
-            background-color: rgba(255, 255, 255, 0.08);
+            background-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .course-card.exam-card {
+            border-left: 4px solid var(--systemOrange);
         }
 
         .card-top-row {
@@ -350,11 +460,12 @@
             margin: 4px 0 0;
             font-size: 12px;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
         }
 
         .course-card.active-card .card-subtitle {
-            color: rgba(255, 255, 255, 0.88);
+            color: var(--brandAccentForeground);
+            opacity: 0.85;
         }
 
         .card-dots-btn {
@@ -363,7 +474,7 @@
             border: 0;
             border-radius: 8px;
             background: transparent;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
             display: grid;
             place-items: center;
             flex-shrink: 0;
@@ -372,7 +483,7 @@
         }
 
         .course-card.active-card .card-dots-btn {
-            color: #FFFFFF;
+            color: var(--brandAccentForeground);
         }
 
         .card-meta-list {
@@ -390,19 +501,20 @@
             gap: 8px;
             font-size: 12px;
             font-weight: 500;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
         }
 
         .course-card.active-card .card-meta-item {
-            color: rgba(255, 255, 255, 0.92);
+            color: var(--brandAccentForeground);
+            opacity: 0.92;
         }
 
         .instructor-badge {
             width: 18px;
             height: 18px;
             border-radius: 50%;
-            background-color: rgba(26, 29, 31, 0.10);
-            color: var(--text-primary);
+            background-color: var(--secondarySystemFill);
+            color: var(--label);
             font-size: 9px;
             font-weight: 700;
             display: grid;
@@ -412,34 +524,47 @@
 
         .course-card.active-card .instructor-badge {
             background-color: rgba(255, 255, 255, 0.24);
-            color: #FFFFFF;
+            color: var(--brandAccentForeground);
+        }
+
+        /* Interactive Tappable Pills on Course Card */
+        .card-pills-row {
+            position: relative;
+            z-index: 2;
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .card-task-pill {
-            position: relative;
-            z-index: 1;
-            margin-top: 12px;
+            border: 0;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 4px 10px;
+            gap: 6px;
+            padding: 6px 11px;
             border-radius: 999px;
-            background-color: rgba(26, 29, 31, 0.06);
+            background-color: var(--secondarySystemFill);
             font-size: 11px;
             font-weight: 600;
-            color: var(--text-primary);
+            color: var(--label);
+            transition: transform 0.12s ease, opacity 0.12s ease;
+        }
+
+        .card-task-pill:active {
+            transform: scale(0.95);
         }
 
         .course-card.active-card .card-task-pill {
-            background-color: rgba(255, 255, 255, 0.20);
-            color: #FFFFFF;
+            background-color: rgba(255, 255, 255, 0.22);
+            color: var(--brandAccentForeground);
         }
 
         .day-off-card {
             margin-top: 8px;
             padding: 36px 22px;
             border-radius: 22px;
-            background-color: var(--surface-card);
+            background-color: var(--tertiarySystemGroupedBackground);
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -451,8 +576,8 @@
             width: 44px;
             height: 44px;
             border-radius: 14px;
-            background-color: #FFFFFF;
-            color: var(--text-primary);
+            background-color: var(--secondarySystemGroupedBackground);
+            color: var(--label);
             display: grid;
             place-items: center;
             margin-bottom: 4px;
@@ -462,13 +587,13 @@
             margin: 0;
             font-size: 16px;
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--label);
         }
 
         .day-off-card p {
             margin: 0;
             font-size: 13px;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
         }
 
         .view-top-header {
@@ -476,69 +601,76 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 12px;
         }
 
         .section-heading-block h1,
         .section-heading-block h2 {
             margin: 0;
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 800;
             letter-spacing: -0.5px;
-            color: var(--text-primary);
+            color: var(--label);
         }
 
         .section-heading-block p {
             margin: 4px 0 0;
             font-size: 13px;
             font-weight: 500;
-            color: var(--text-muted);
+            color: var(--secondaryLabel);
         }
 
         .minimal-add-btn {
             padding: 8px 14px;
             border: 0;
             border-radius: 12px;
-            background-color: var(--surface-card);
-            color: var(--text-primary);
+            background-color: var(--tertiarySystemFill);
+            color: var(--label);
             font-size: 12px;
             font-weight: 700;
         }
 
         .minimal-add-btn:active {
-            background-color: var(--surface-card-alt);
+            opacity: 0.75;
         }
 
+        /* iOS Segmented Control */
         .filter-segments {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            padding: 4px;
-            border-radius: 14px;
-            background-color: var(--surface-card);
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 3px;
+            border-radius: 12px;
+            background-color: var(--tertiarySystemFill);
             margin-bottom: 18px;
         }
 
+        .filter-segments.two-items {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
         .filter-seg-btn {
-            height: 36px;
+            height: 34px;
             border: 0;
-            border-radius: 10px;
+            border-radius: 9px;
             background: transparent;
             font-size: 13px;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
             transition: all 0.15s ease;
         }
 
         .filter-seg-btn.active {
-            background-color: #FFFFFF;
-            color: var(--text-primary);
-            box-shadow: 0 2px 8px rgba(26, 29, 31, 0.06);
+            background-color: var(--tertiarySystemBackground);
+            color: var(--label);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
 
+        /* Task & Note Cards */
         .task-card {
             padding: 15px 16px;
             border-radius: 18px;
-            background-color: var(--surface-card);
+            background-color: var(--tertiarySystemGroupedBackground);
             display: grid;
             grid-template-columns: 24px 1fr 28px;
             align-items: flex-start;
@@ -546,46 +678,64 @@
             margin-bottom: 10px;
         }
 
+        .task-card.note-variant {
+            grid-template-columns: 28px 1fr 28px;
+        }
+
+        .note-icon-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background-color: var(--brandAccentSoft);
+            color: var(--brandAccent);
+            display: grid;
+            place-items: center;
+            margin-top: 1px;
+        }
+
         .task-check-btn {
             width: 22px;
             height: 22px;
             margin-top: 1px;
             border-radius: 50%;
-            border: 1.8px solid #C4C8CE;
-            background-color: #FFFFFF;
-            color: #FFFFFF;
+            border: 1.8px solid var(--systemGray);
+            background-color: transparent;
+            color: var(--brandAccentForeground);
             display: grid;
             place-items: center;
             padding: 0;
         }
 
         .task-card.done .task-check-btn {
-            background-color: var(--accent);
-            border-color: var(--accent);
+            background-color: var(--brandAccent);
+            border-color: var(--brandAccent);
         }
 
         .task-body h4 {
             margin: 0;
             font-size: 14px;
             font-weight: 700;
-            color: var(--text-primary);
+            color: var(--label);
         }
 
         .task-card.done .task-body h4 {
             text-decoration: line-through;
-            color: var(--text-muted);
+            color: var(--tertiaryLabel);
         }
 
         .task-meta {
             margin-top: 4px;
             font-size: 12px;
-            color: var(--text-secondary);
+            font-weight: 500;
+            color: var(--secondaryLabel);
         }
 
         .task-notes {
-            margin-top: 4px;
-            font-size: 12px;
-            color: var(--text-muted);
+            margin-top: 6px;
+            font-size: 13px;
+            line-height: 1.45;
+            color: var(--label);
+            white-space: pre-wrap;
         }
 
         .task-del-btn {
@@ -594,21 +744,31 @@
             border: 0;
             border-radius: 8px;
             background: transparent;
-            color: var(--text-muted);
+            color: var(--tertiaryLabel);
             display: grid;
             place-items: center;
         }
 
         .task-del-btn:hover {
-            color: var(--danger);
-            background-color: rgba(224, 79, 95, 0.08);
+            color: var(--systemRed);
+            background-color: var(--systemRedSoft);
         }
 
-        /* Notification Card in Settings */
+        /* Subject Notes Group Header */
+        .subject-group-header {
+            margin: 16px 4px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--secondaryLabel);
+        }
+
+        /* Notification & Settings Cards */
         .notif-card {
             padding: 16px;
             border-radius: 18px;
-            background-color: var(--surface-card);
+            background-color: var(--tertiarySystemGroupedBackground);
             margin-bottom: 16px;
         }
 
@@ -622,24 +782,25 @@
         .notif-row + .notif-row {
             margin-top: 12px;
             padding-top: 12px;
-            border-top: 1px solid var(--border-subtle);
+            border-top: 0.5px solid var(--separator);
         }
 
         .notif-info strong {
             display: block;
             font-size: 14px;
             font-weight: 700;
+            color: var(--label);
         }
 
         .notif-info span {
             font-size: 12px;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
         }
 
         .switch-toggle {
             position: relative;
-            width: 46px;
-            height: 26px;
+            width: 48px;
+            height: 28px;
             flex-shrink: 0;
         }
 
@@ -653,7 +814,7 @@
             position: absolute;
             inset: 0;
             border-radius: 999px;
-            background-color: #D4D7DD;
+            background-color: var(--systemFill);
             transition: background-color 0.2s ease;
             cursor: pointer;
         }
@@ -661,17 +822,18 @@
         .switch-slider::before {
             content: "";
             position: absolute;
-            width: 20px;
-            height: 20px;
+            width: 22px;
+            height: 22px;
             left: 3px;
             bottom: 3px;
             border-radius: 50%;
             background-color: #FFFFFF;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
             transition: transform 0.2s ease;
         }
 
         .switch-toggle input:checked + .switch-slider {
-            background-color: var(--accent);
+            background-color: var(--systemGreen);
         }
 
         .switch-toggle input:checked + .switch-slider::before {
@@ -681,7 +843,7 @@
         .admin-lock-box {
             padding: 28px 20px;
             border-radius: 22px;
-            background-color: var(--surface-card);
+            background-color: var(--tertiarySystemGroupedBackground);
             text-align: center;
         }
 
@@ -689,12 +851,13 @@
             margin: 12px 0 6px;
             font-size: 17px;
             font-weight: 700;
+            color: var(--label);
         }
 
         .admin-lock-box p {
             margin: 0 0 18px;
             font-size: 13px;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
         }
 
         .admin-section-label {
@@ -703,7 +866,7 @@
             font-weight: 700;
             letter-spacing: 0.4px;
             text-transform: uppercase;
-            color: var(--text-muted);
+            color: var(--secondaryLabel);
         }
 
         .admin-action-btn {
@@ -712,8 +875,8 @@
             padding: 12px 16px;
             border: 0;
             border-radius: 14px;
-            background-color: var(--surface-card);
-            color: var(--text-primary);
+            background-color: var(--tertiarySystemGroupedBackground);
+            color: var(--label);
             font-size: 14px;
             font-weight: 600;
             display: flex;
@@ -724,14 +887,14 @@
         }
 
         .admin-action-btn.primary {
-            background-color: var(--accent);
-            color: #FFFFFF;
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
         }
 
         .admin-class-item {
             padding: 12px 14px;
             border-radius: 14px;
-            background-color: var(--surface-card);
+            background-color: var(--tertiarySystemGroupedBackground);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -743,23 +906,32 @@
             display: block;
             font-size: 14px;
             font-weight: 700;
+            color: var(--label);
         }
 
         .admin-class-info span {
             font-size: 12px;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
         }
 
+        /* Floating Translucent Tab Bar (4 Tabs) */
         .bottom-nav {
             position: fixed;
             bottom: calc(12px + var(--safe-bottom));
-            left: 50%; transform: translateX(-50%);
-            width: min(420px, calc(100% - 32px)); max-width: 420px;
-            height: 64px; padding: 0 12px;
-            background-color: #FFFFFF;
-            border: 1px solid var(--border-subtle); border-radius: 20px;
-            box-shadow: 0 8px 28px rgba(26, 29, 31, 0.10);
-            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(420px, calc(100% - 28px));
+            max-width: 420px;
+            height: 64px;
+            padding: 0 8px;
+            background-color: var(--navMaterial);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 0.5px solid var(--separator);
+            border-radius: 22px;
+            box-shadow: var(--navShadow);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             z-index: 30;
         }
 
@@ -767,34 +939,29 @@
             position: relative;
             border: 0;
             background: transparent;
-            color: var(--text-muted);
+            color: var(--tertiaryLabel);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 3px;
             transition: color 0.15s ease;
         }
 
+        .nav-tab-btn span.nav-label {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
         .nav-tab-btn.active {
-            color: var(--accent);
+            color: var(--brandAccent);
         }
 
-        .nav-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background-color: transparent;
-        }
-
-        .nav-tab-btn.active .nav-dot {
-            background-color: var(--accent);
-        }
-
+        /* Bottom Sheets & Modals */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background-color: rgba(26, 29, 31, 0.36);
+            background-color: var(--backdropScrim);
             display: flex;
             align-items: flex-end;
             justify-content: center;
@@ -803,20 +970,22 @@
 
         .modal-sheet {
             width: 100%;
-            max-width: 430px;
-            max-height: 90dvh;
+            max-width: 460px;
+            max-height: 88dvh;
             overflow-y: auto;
-            background-color: #FFFFFF;
+            background-color: var(--secondarySystemBackground);
+            color: var(--label);
             border-radius: 28px 28px 0 0;
             padding: 12px 22px calc(26px + var(--safe-bottom));
-            box-shadow: 0 -10px 40px rgba(26, 29, 31, 0.14);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
         }
 
         .sheet-grabber {
             width: 36px;
             height: 4px;
             border-radius: 4px;
-            background-color: #E2E4E7;
+            background-color: var(--systemGray);
+            opacity: 0.45;
             margin: 0 auto 14px;
         }
 
@@ -831,6 +1000,7 @@
             margin: 0;
             font-size: 18px;
             font-weight: 700;
+            color: var(--label);
         }
 
         .close-circle-btn {
@@ -838,8 +1008,8 @@
             height: 30px;
             border: 0;
             border-radius: 50%;
-            background-color: var(--surface-card);
-            color: var(--text-secondary);
+            background-color: var(--tertiarySystemFill);
+            color: var(--secondaryLabel);
             display: grid;
             place-items: center;
         }
@@ -856,23 +1026,29 @@
             gap: 6px;
             font-size: 12px;
             font-weight: 600;
-            color: var(--text-secondary);
+            color: var(--secondaryLabel);
         }
 
         .field-input {
             height: 44px;
             padding: 0 14px;
             border-radius: 12px;
-            border: 1px solid #E5E7EB;
-            background-color: var(--surface-card);
-            color: var(--text-primary);
+            border: 0.5px solid var(--separator);
+            background-color: var(--tertiarySystemBackground);
+            color: var(--label);
             font-size: 14px;
             outline: none;
         }
 
+        textarea.field-input {
+            height: auto;
+            min-height: 92px;
+            padding: 12px 14px;
+            resize: vertical;
+        }
+
         .field-input:focus {
-            border-color: var(--accent);
-            background-color: #FFFFFF;
+            border-color: var(--brandAccent);
         }
 
         .two-col {
@@ -886,8 +1062,8 @@
             margin-top: 4px;
             border: 0;
             border-radius: 14px;
-            background-color: var(--accent);
-            color: #FFFFFF;
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
             font-size: 14px;
             font-weight: 700;
         }
@@ -898,8 +1074,8 @@
             padding: 0 16px;
             border: 0;
             border-radius: 14px;
-            background-color: var(--surface-card);
-            color: var(--text-primary);
+            background-color: var(--tertiarySystemBackground);
+            color: var(--label);
             font-size: 14px;
             font-weight: 600;
             text-align: left;
@@ -910,30 +1086,31 @@
         }
 
         .action-sheet-btn.destructive {
-            color: var(--danger);
-            background-color: rgba(224, 79, 95, 0.08);
+            color: var(--systemRed);
+            background-color: var(--systemRedSoft);
         }
 
         .error-note {
             font-size: 12px;
             font-weight: 600;
-            color: var(--danger);
+            color: var(--systemRed);
             margin: 0;
         }
 
         .toast-pill {
             position: fixed;
-            bottom: calc(78px + var(--safe-bottom));
+            bottom: calc(86px + var(--safe-bottom));
             left: 50%;
             transform: translateX(-50%);
             padding: 10px 18px;
             border-radius: 999px;
-            background-color: var(--text-primary);
-            color: #FFFFFF;
+            background-color: var(--tertiarySystemBackground);
+            color: var(--label);
+            border: 0.5px solid var(--separator);
             font-size: 12px;
             font-weight: 600;
             z-index: 90;
-            box-shadow: 0 8px 24px rgba(26, 29, 31, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
             max-width: calc(100% - 32px);
             text-align: center;
         }
@@ -1004,26 +1181,65 @@
             </div>
         </section>
 
-        <!-- TAB 2: ASSIGNMENTS VIEW -->
+        <!-- TAB 2: EXAMS VIEW -->
+        <section id="viewExams" class="view-pane hidden">
+            <header class="schedule-top-header">
+                <div class="date-hero">
+                    <span class="date-hero-num tabular" id="examHeroDayNumber">30</span>
+                    <div class="date-hero-meta">
+                        <span class="date-hero-weekday" id="examHeroWeekday">Mon</span>
+                        <span class="date-hero-month tabular" id="examHeroMonthYear">Nov 2026</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="today-pill-btn" onclick="openExamEditorModal()">+ Add Exam</button>
+                    <button class="minimal-add-btn" onclick="jumpExamToToday()">Today</button>
+                </div>
+            </header>
+
+            <div class="white-sheet">
+                <div class="week-strip" id="examWeekStripContainer" role="tablist" aria-label="Exam week days"></div>
+
+                <div class="timeline-col-headers">
+                    <span>Time</span>
+                    <div class="course-col-header-right">
+                        <span id="examHeaderLabel">Exams</span>
+                        <button class="sort-filter-btn" onclick="toggleExamViewMode()" aria-label="Toggle Day or All Exams" title="Toggle Selected Day / All Exams">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="timeline-list" id="examsTimelineContainer"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ASSIGNMENTS & NOTES VIEW -->
         <section id="viewAssignments" class="view-pane hidden">
             <div class="view-top-header">
                 <div class="section-heading-block" style="margin-bottom: 0;">
-                    <h1>Assignments</h1>
-                    <p id="assignmentsCountSubtitle">0 pending tasks</p>
+                    <h1>Tasks & Notes</h1>
+                    <p id="assignmentsCountSubtitle">0 pending · 0 notes</p>
                 </div>
-                <button class="today-pill-btn" onclick="openNewAssignmentModal()">+ New</button>
+                <button class="today-pill-btn" onclick="openNewItemModal()">+ New</button>
             </div>
 
             <div class="white-sheet">
                 <div class="filter-segments">
                     <button id="segPendingBtn" class="filter-seg-btn active" onclick="setAssignmentFilter('pending')">Pending</button>
                     <button id="segCompletedBtn" class="filter-seg-btn" onclick="setAssignmentFilter('completed')">Completed</button>
+                    <button id="segNotesBtn" class="filter-seg-btn" onclick="setAssignmentFilter('notes')">Notes</button>
                 </div>
                 <div id="assignmentsListContainer"></div>
             </div>
         </section>
 
-        <!-- TAB 3: SETTINGS & ADMIN VIEW -->
+        <!-- TAB 4: SETTINGS & ADMIN VIEW -->
         <section id="viewAdmin" class="view-pane hidden">
             <div class="view-top-header">
                 <div class="section-heading-block" style="margin-bottom: 0;">
@@ -1063,7 +1279,7 @@
                             <strong>Assignment Deadline</strong>
                             <span>24 hours (1 day) before due time</span>
                         </div>
-                        <span style="font-size: 12px; font-weight: 700; color: var(--accent);">1 Day Before</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--brandAccent);">1 Day Before</span>
                     </div>
                     <div class="notif-row">
                         <button type="button" class="minimal-add-btn" style="width: 100%;" onclick="sendTestNotification()">Send Test Notification</button>
@@ -1073,7 +1289,7 @@
                 <!-- Admin Lock / Unlock -->
                 <p class="admin-section-label">Admin Control</p>
                 <div id="adminLockedPanel" class="admin-lock-box">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                         <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                     </svg>
@@ -1090,6 +1306,10 @@
                     <p class="admin-section-label">Schedule & App Backup</p>
                     <button class="admin-action-btn primary" onclick="openClassEditorModal()">
                         <span>+ Add New Lecture / Section</span>
+                        <span>›</span>
+                    </button>
+                    <button class="admin-action-btn" onclick="openExamEditorModal()">
+                        <span>+ Add New Exam</span>
                         <span>›</span>
                     </button>
                     <button class="admin-action-btn" onclick="exportStandaloneHtml()">
@@ -1116,38 +1336,64 @@
             </div>
         </section>
 
-        <!-- BOTTOM NAVIGATION BAR -->
+        <!-- BOTTOM NAVIGATION BAR (4 TABS) -->
         <nav class="bottom-nav" aria-label="Main Navigation">
-            <button id="navScheduleBtn" class="nav-tab-btn active" onclick="switchView('Schedule')" aria-label="Lectures">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <button id="navScheduleBtn" class="nav-tab-btn active" onclick="switchView('Schedule')" aria-label="Schedule">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="17" rx="3" />
                     <line x1="8" y1="2" x2="8" y2="6" />
                     <line x1="16" y1="2" x2="16" y2="6" />
                     <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
-                <span class="nav-dot"></span>
+                <span class="nav-label">Classes</span>
             </button>
 
-            <button id="navAssignmentsBtn" class="nav-tab-btn" onclick="switchView('Assignments')" aria-label="Assignments">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <button id="navExamsBtn" class="nav-tab-btn" onclick="switchView('Exams')" aria-label="Exams">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <span class="nav-label">Exams</span>
+            </button>
+
+            <button id="navAssignmentsBtn" class="nav-tab-btn" onclick="switchView('Assignments')" aria-label="Tasks & Notes">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="4" y="4" width="16" height="16" rx="3" />
                     <path d="m8.5 12 2.3 2.3L15.5 9.5" />
                 </svg>
-                <span class="nav-dot"></span>
+                <span class="nav-label">Tasks</span>
             </button>
 
             <button id="navAdminBtn" class="nav-tab-btn" onclick="switchView('Admin')" aria-label="Settings">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3" />
                     <path d="M19 12a7 7 0 0 0-.2-1.6l1.7-1.3-1.8-3-2 .8a7 7 0 0 0-1.4-.8L15 4h-3l-.4 2.1a7 7 0 0 0-1.4.8l-2-.8-1.8 3 1.7 1.3A7 7 0 0 0 8 12c0 .5.1 1.1.2 1.6l-1.7 1.3 1.8 3 2-.8a7 7 0 0 0 1.4.8L12 20h3l.4-2.1a7 7 0 0 0 1.4-.8l2 .8 1.8-3-1.7-1.3A7 7 0 0 0 19 12"/>
                 </svg>
-                <span class="nav-dot"></span>
+                <span class="nav-label">Settings</span>
             </button>
         </nav>
 
     </div>
 
-    <!-- MODALS -->
+    <!-- MODAL 1: SUBJECT DETAILS SHEET (OPENS WHEN TAPPING ASSIGNMENTS/NOTES PILL ON A COURSE CARD) -->
+    <div id="subjectDetailsBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'subjectDetailsBackdrop')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-title-row">
+                <h3 id="subjectDetailsHeading">Subject Details</h3>
+                <button class="close-circle-btn" onclick="closeModal('subjectDetailsBackdrop')" aria-label="Close">✕</button>
+            </div>
+            <div class="two-col" style="margin-bottom: 14px;">
+                <button class="today-pill-btn" onclick="addFromSubjectSheet('assignment')">+ Assignment</button>
+                <button class="minimal-add-btn" onclick="addFromSubjectSheet('note')">+ Note</button>
+            </div>
+            <div id="subjectDetailsContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: COURSE THREE-DOTS ACTION SHEET -->
     <div id="courseActionBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'courseActionBackdrop')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div class="sheet-grabber"></div>
@@ -1155,8 +1401,16 @@
                 <h3 id="actionSheetCourseTitle">Course Options</h3>
                 <button class="close-circle-btn" onclick="closeModal('courseActionBackdrop')" aria-label="Close">✕</button>
             </div>
-            <button class="action-sheet-btn" onclick="actionAddAssignmentForCourse()">
+            <button class="action-sheet-btn" onclick="actionViewSubjectDetails()">
+                <span>View Assignments & Notes</span>
+                <span>›</span>
+            </button>
+            <button class="action-sheet-btn" onclick="actionAddItemForCourse('assignment')">
                 <span>+ Add Assignment</span>
+                <span>›</span>
+            </button>
+            <button class="action-sheet-btn" onclick="actionAddItemForCourse('note')">
+                <span>+ Add Subject Note</span>
                 <span>›</span>
             </button>
             <button id="actionEditClassBtn" class="action-sheet-btn hidden" onclick="actionEditSelectedCourse()">
@@ -1167,41 +1421,103 @@
                 <span>Delete Class</span>
                 <span>✕</span>
             </button>
-            <p id="actionAdminHint" class="error-note" style="color: var(--text-muted); font-weight: 500; margin-top: 6px;">
-                Unlock Admin in the Settings tab to edit or delete classes.
+            <p id="actionAdminHint" class="error-note" style="color: var(--tertiaryLabel); font-weight: 500; margin-top: 6px;">
+                Unlock Admin in Settings to edit or delete classes.
             </p>
         </div>
     </div>
 
+    <!-- MODAL 3: NEW ASSIGNMENT OR NOTE MODAL -->
     <div id="newAssignmentBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'newAssignmentBackdrop')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div class="sheet-grabber"></div>
             <div class="sheet-title-row">
-                <h3>New Assignment</h3>
+                <h3 id="newItemModalHeading">New Assignment</h3>
                 <button class="close-circle-btn" onclick="closeModal('newAssignmentBackdrop')" aria-label="Close">✕</button>
             </div>
-            <form class="form-stack" onsubmit="saveNewAssignment(event)">
-                <label class="field-label">
-                    Title
-                    <input type="text" id="taskTitleInput" class="field-input" placeholder="e.g. Sheet 3 or Lab Report" required>
-                </label>
+
+            <div class="filter-segments two-items" style="margin-bottom: 14px;">
+                <button type="button" id="itemKindAssignBtn" class="filter-seg-btn active" onclick="switchNewItemKind('assignment')">Assignment</button>
+                <button type="button" id="itemKindNoteBtn" class="filter-seg-btn" onclick="switchNewItemKind('note')">Note</button>
+            </div>
+
+            <form class="form-stack" onsubmit="saveNewItem(event)">
+                <input type="hidden" id="newItemKindField" value="assignment">
                 <label class="field-label">
                     Subject
                     <select id="taskSubjectSelect" class="field-input" required></select>
                 </label>
                 <label class="field-label">
-                    Due Date & Time (for 1-Day Reminder)
+                    Title
+                    <input type="text" id="taskTitleInput" class="field-input" placeholder="e.g. Sheet 3 or Chapter 2 Summary" required>
+                </label>
+                <label id="taskDueLabelWrapper" class="field-label">
+                    Due Date & Time (1-Day Reminder)
                     <input type="datetime-local" id="taskDueInput" class="field-input" required>
                 </label>
                 <label class="field-label">
-                    Notes (Optional)
-                    <input type="text" id="taskNotesInput" class="field-input" placeholder="e.g. Submit to Eng. Riham">
+                    <span id="taskNotesLabelText">Notes (Optional)</span>
+                    <textarea id="taskNotesInput" class="field-input" placeholder="Write details, formulas, or submission instructions..."></textarea>
                 </label>
-                <button type="submit" class="submit-btn">Save Assignment</button>
+                <button type="submit" id="newItemSubmitBtn" class="submit-btn">Save Assignment</button>
             </form>
         </div>
     </div>
 
+    <!-- MODAL 4: ADD / EDIT EXAM MODAL -->
+    <div id="examEditorBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'examEditorBackdrop')">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-grabber"></div>
+            <div class="sheet-title-row">
+                <h3 id="examEditorHeading">Add Exam</h3>
+                <button class="close-circle-btn" onclick="closeModal('examEditorBackdrop')" aria-label="Close">✕</button>
+            </div>
+            <form class="form-stack" onsubmit="saveExamForm(event)">
+                <input type="hidden" id="editExamIdField" value="">
+                <label class="field-label">
+                    Subject
+                    <select id="editExamSubjectField" class="field-input" required></select>
+                </label>
+                <div class="two-col">
+                    <label class="field-label">
+                        Exam Type
+                        <select id="editExamTypeField" class="field-input" required>
+                            <option value="Midterm">Midterm</option>
+                            <option value="Final">Final</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Practical / Lab">Practical / Lab</option>
+                            <option value="Oral">Oral</option>
+                        </select>
+                    </label>
+                    <label class="field-label">
+                        Room / Hall
+                        <input type="text" id="editExamRoomField" class="field-input" placeholder="e.g. Hall A / G201" required>
+                    </label>
+                </div>
+                <label class="field-label">
+                    Exam Date
+                    <input type="date" id="editExamDateField" class="field-input" required>
+                </label>
+                <div class="two-col">
+                    <label class="field-label">
+                        Start Time
+                        <input type="text" id="editExamStartField" class="field-input" placeholder="10:00" required>
+                    </label>
+                    <label class="field-label">
+                        End Time
+                        <input type="text" id="editExamEndField" class="field-input" placeholder="12:00" required>
+                    </label>
+                </div>
+                <label class="field-label">
+                    Notes / Syllabus (Optional)
+                    <input type="text" id="editExamNotesField" class="field-input" placeholder="e.g. Chapters 1 to 4 · Bring calculator">
+                </label>
+                <button type="submit" class="submit-btn">Save Exam</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: CLASS EDITOR MODAL (ADMIN) -->
     <div id="classEditorBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'classEditorBackdrop')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div class="sheet-grabber"></div>
@@ -1266,6 +1582,7 @@
         </div>
     </div>
 
+    <!-- MODAL 6: CHANGE PIN MODAL -->
     <div id="changePinBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'changePinBackdrop')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div class="sheet-grabber"></div>
@@ -1439,7 +1756,9 @@
                 "symbol": "◎"
             }
         ],
-        "assignments": []
+        "exams": [],
+        "assignments": [],
+        "notes": []
     }
     </script>
 
@@ -1496,7 +1815,7 @@
         }
 
         /* =====================================================================
-           2. SMART NOTIFICATIONS (BEFORE LECTURES & 1 DAY BEFORE ASSIGNMENTS)
+           2. SMART NOTIFICATIONS
            ===================================================================== */
         const NOTIF_PREFS_KEY = 'mechatronics_g8_notif_prefs';
         const NOTIFIED_LOG_KEY = 'mechatronics_g8_notified_log';
@@ -1649,7 +1968,6 @@
         function markAsNotified(key) {
             const log = getNotifiedLog();
             log[key] = Date.now();
-            // Prune entries older than 7 days
             const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
             Object.keys(log).forEach(k => {
                 if (log[k] < cutoff) delete log[k];
@@ -1669,13 +1987,11 @@
             const lead = notifPrefs.lectureLeadMinutes || 30;
             const log = getNotifiedLog();
 
-            // 1. Check today's lectures/sections
             state.courses
                 .filter(c => c.day === todayName)
                 .forEach(course => {
                     const startMins = universityTimeToMinutes(course.startTime);
                     const diff = startMins - nowMins;
-                    // Fire if within [0, lead] minutes before start
                     if (diff > 0 && diff <= lead) {
                         const alertKey = `cls_${course.id}_${todayDateStr}`;
                         if (!log[alertKey]) {
@@ -1689,7 +2005,6 @@
                     }
                 });
 
-            // 2. Check assignments due within 24 hours (1 day before)
             const nowMs = now.getTime();
             const oneDayMs = 24 * 60 * 60 * 1000;
 
@@ -1718,7 +2033,9 @@
                     type: 'SYNC_SCHEDULE_DATA',
                     payload: {
                         courses: state.courses,
+                        exams: state.exams,
                         assignments: state.assignments,
+                        notes: state.notes,
                         notifPrefs
                     }
                 });
@@ -1728,33 +2045,40 @@
         /* =====================================================================
            3. STATE PERSISTENCE
            ===================================================================== */
-        const STORAGE_KEY = 'mechatronics_g8_v5';
+        const STORAGE_KEY = 'mechatronics_g8_v6';
         const FULL_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
         const SHORT_DAYS_SINGLE = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
         let state = {
             adminPin: '2026',
             courses: [],
-            assignments: []
+            exams: [],
+            assignments: [],
+            notes: []
         };
 
         let activeView = 'Schedule';
         let selectedDayIndex = new Date().getDay();
+        let selectedExamDayIndex = new Date().getDay();
+        let examShowAllMode = false;
         let scheduleTypeFilter = 'All';
         let assignmentFilter = 'pending';
         let isAdminUnlocked = false;
         let selectedActionCourseId = null;
+        let activeSubjectSheetName = '';
 
         function loadState() {
             const embedded = JSON.parse(document.getElementById('embedded-app-state').textContent);
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
+                const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mechatronics_g8_v5');
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     state = {
                         adminPin: parsed.adminPin || embedded.adminPin || '2026',
                         courses: Array.isArray(parsed.courses) ? parsed.courses : embedded.courses,
-                        assignments: Array.isArray(parsed.assignments) ? parsed.assignments : embedded.assignments
+                        exams: Array.isArray(parsed.exams) ? parsed.exams : (embedded.exams || []),
+                        assignments: Array.isArray(parsed.assignments) ? parsed.assignments : embedded.assignments,
+                        notes: Array.isArray(parsed.notes) ? parsed.notes : (embedded.notes || [])
                     };
                 } else {
                     state = embedded;
@@ -1785,7 +2109,7 @@
         }
 
         /* =====================================================================
-           4. DATE & ACTIVE/NEXT CLASS CALCULATION
+           4. DATE & TIME HELPERS
            ===================================================================== */
         function getWeekDates() {
             const now = new Date();
@@ -1796,6 +2120,9 @@
             return Array.from({ length: 7 }, (_, i) => {
                 const d = new Date(sunday);
                 d.setDate(sunday.getDate() + i);
+                const isoDate = d.getFullYear() + '-' +
+                    String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(d.getDate()).padStart(2, '0');
                 return {
                     dayIndex: i,
                     singleLetter: SHORT_DAYS_SINGLE[i],
@@ -1803,6 +2130,7 @@
                     shortWeekday: d.toLocaleDateString('en-US', { weekday: 'short' }),
                     dateNum: d.getDate(),
                     monthYear: d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+                    isoDate,
                     isToday: i === todayIdx
                 };
             });
@@ -1844,14 +2172,17 @@
             activeView = viewName;
 
             document.getElementById('viewSchedule').classList.toggle('hidden', viewName !== 'Schedule');
+            document.getElementById('viewExams').classList.toggle('hidden', viewName !== 'Exams');
             document.getElementById('viewAssignments').classList.toggle('hidden', viewName !== 'Assignments');
             document.getElementById('viewAdmin').classList.toggle('hidden', viewName !== 'Admin');
 
             document.getElementById('navScheduleBtn').classList.toggle('active', viewName === 'Schedule');
+            document.getElementById('navExamsBtn').classList.toggle('active', viewName === 'Exams');
             document.getElementById('navAssignmentsBtn').classList.toggle('active', viewName === 'Assignments');
             document.getElementById('navAdminBtn').classList.toggle('active', viewName === 'Admin');
 
             if (viewName === 'Schedule') renderScheduleView();
+            if (viewName === 'Exams') renderExamsView();
             if (viewName === 'Assignments') renderAssignmentsView();
             if (viewName === 'Admin') renderAdminView();
         }
@@ -1936,7 +2267,9 @@
             dayCourses.forEach(course => {
                 const isHighlighted = course.id === highlightedId;
                 const pendingTasks = state.assignments.filter(a => a.subject === course.title && !a.done).length;
+                const subjectNotesCount = state.notes.filter(n => n.subject === course.title).length;
                 const initials = getInitials(course.instructor);
+                const safeTitleAttr = escapeHtml(course.title).replace(/'/g, "\\'");
 
                 const row = document.createElement('div');
                 row.className = 'timeline-row';
@@ -1973,9 +2306,20 @@
                                     <span>${escapeHtml(course.instructor)}</span>
                                 </div>
                             </div>
-                            ${pendingTasks > 0 ? `
-                                <div class="card-task-pill">
-                                    <span>${pendingTasks} ${pendingTasks === 1 ? 'assignment' : 'assignments'}</span>
+                            ${(pendingTasks > 0 || subjectNotesCount > 0) ? `
+                                <div class="card-pills-row">
+                                    ${pendingTasks > 0 ? `
+                                        <button type="button" class="card-task-pill" onclick="openSubjectDetailsSheet('${safeTitleAttr}', 'assignments')">
+                                            <span>✓ ${pendingTasks} ${pendingTasks === 1 ? 'assignment' : 'assignments'}</span>
+                                            <span>›</span>
+                                        </button>
+                                    ` : ''}
+                                    ${subjectNotesCount > 0 ? `
+                                        <button type="button" class="card-task-pill" onclick="openSubjectDetailsSheet('${safeTitleAttr}', 'notes')">
+                                            <span>✎ ${subjectNotesCount} ${subjectNotesCount === 1 ? 'note' : 'notes'}</span>
+                                            <span>›</span>
+                                        </button>
+                                    ` : ''}
                                 </div>
                             ` : ''}
                         </article>
@@ -1986,32 +2330,355 @@
         }
 
         /* =====================================================================
-           7. ASSIGNMENTS TAB & CRUD
+           7. SUBJECT DETAILS BOTTOM SHEET (SHOWS ASSIGNMENTS & NOTES WHEN TAPPED)
+           ===================================================================== */
+        function openSubjectDetailsSheet(subjectName, focusSection = 'all') {
+            activeSubjectSheetName = subjectName;
+            document.getElementById('subjectDetailsHeading').textContent = subjectName;
+
+            const container = document.getElementById('subjectDetailsContent');
+            const subjectTasks = state.assignments.filter(a => a.subject === subjectName && !a.done);
+            const subjectNotes = state.notes.filter(n => n.subject === subjectName);
+
+            let html = '';
+
+            if (subjectTasks.length > 0) {
+                html += `<p class="admin-section-label" style="margin-top: 4px;">Pending Assignments (${subjectTasks.length})</p>`;
+                subjectTasks.forEach(task => {
+                    html += `
+                        <div class="task-card">
+                            <button class="task-check-btn" onclick="toggleTaskFromSubjectSheet('${task.id}')" aria-label="Mark done"></button>
+                            <div class="task-body">
+                                <h4>${escapeHtml(task.title)}</h4>
+                                <div class="task-meta">Due ${escapeHtml(task.dueDate)}</div>
+                                ${task.notes ? `<div class="task-notes">${escapeHtml(task.notes)}</div>` : ''}
+                            </div>
+                            <button class="task-del-btn" onclick="deleteTaskFromSubjectSheet('${task.id}')" aria-label="Delete">✕</button>
+                        </div>
+                    `;
+                });
+            }
+
+            if (subjectNotes.length > 0) {
+                html += `<p class="admin-section-label" style="margin-top: 12px;">Subject Notes (${subjectNotes.length})</p>`;
+                subjectNotes.forEach(note => {
+                    html += `
+                        <div class="task-card note-variant">
+                            <div class="note-icon-badge">✎</div>
+                            <div class="task-body">
+                                <h4>${escapeHtml(note.title)}</h4>
+                                <div class="task-meta">${escapeHtml(note.createdAt || 'Note')}</div>
+                                ${note.content ? `<div class="task-notes">${escapeHtml(note.content)}</div>` : ''}
+                            </div>
+                            <button class="task-del-btn" onclick="deleteNoteFromSubjectSheet('${note.id}')" aria-label="Delete note">✕</button>
+                        </div>
+                    `;
+                });
+            }
+
+            if (!html) {
+                html = `
+                    <div class="day-off-card">
+                        <h3>No items yet</h3>
+                        <p>Add an assignment or note for ${escapeHtml(subjectName)} above.</p>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            openModal('subjectDetailsBackdrop');
+        }
+
+        function addFromSubjectSheet(kind) {
+            const sub = activeSubjectSheetName;
+            closeModal('subjectDetailsBackdrop');
+            openNewItemModal(sub, kind);
+        }
+
+        function toggleTaskFromSubjectSheet(taskId) {
+            toggleTaskDone(taskId);
+            openSubjectDetailsSheet(activeSubjectSheetName);
+        }
+
+        function deleteTaskFromSubjectSheet(taskId) {
+            deleteTask(taskId);
+            openSubjectDetailsSheet(activeSubjectSheetName);
+        }
+
+        function deleteNoteFromSubjectSheet(noteId) {
+            deleteNote(noteId);
+            openSubjectDetailsSheet(activeSubjectSheetName);
+        }
+
+        /* =====================================================================
+           8. EXAMS VIEW (SAME DESIGN AS LECTURES, STARTS EMPTY)
+           ===================================================================== */
+        function selectExamDay(dayIndex) {
+            selectedExamDayIndex = dayIndex;
+            examShowAllMode = false;
+            renderExamsView();
+        }
+
+        function jumpExamToToday() {
+            selectedExamDayIndex = new Date().getDay();
+            examShowAllMode = false;
+            renderExamsView();
+        }
+
+        function toggleExamViewMode() {
+            examShowAllMode = !examShowAllMode;
+            renderExamsView();
+            showToast(examShowAllMode ? 'Showing all exams' : 'Showing selected day');
+        }
+
+        function renderExamsView() {
+            const week = getWeekDates();
+            const activeDay = week[selectedExamDayIndex] || week[new Date().getDay()];
+
+            document.getElementById('examHeroDayNumber').textContent = activeDay.dateNum;
+            document.getElementById('examHeroWeekday').textContent = activeDay.shortWeekday;
+            document.getElementById('examHeroMonthYear').textContent = activeDay.monthYear;
+
+            const strip = document.getElementById('examWeekStripContainer');
+            strip.innerHTML = '';
+            week.forEach(item => {
+                const hasExamOnDay = state.exams.some(ex => ex.date === item.isoDate || ex.dayName === item.fullName);
+                const btn = document.createElement('button');
+                btn.className = (!examShowAllMode && item.dayIndex === selectedExamDayIndex) ? 'day-pill selected' : 'day-pill';
+                btn.onclick = () => selectExamDay(item.dayIndex);
+                btn.innerHTML = `
+                    <span>${item.singleLetter}</span>
+                    <strong class="tabular">${item.dateNum}</strong>
+                    ${hasExamOnDay ? '<span class="day-pill-dot"></span>' : ''}
+                `;
+                strip.appendChild(btn);
+            });
+
+            let listExams = [...state.exams];
+            if (!examShowAllMode) {
+                listExams = listExams.filter(ex => ex.date === activeDay.isoDate);
+            }
+            listExams.sort((a, b) => {
+                if (a.date !== b.date) return String(a.date).localeCompare(String(b.date));
+                return universityTimeToMinutes(a.startTime) - universityTimeToMinutes(b.startTime);
+            });
+
+            document.getElementById('examHeaderLabel').textContent =
+                examShowAllMode ? `All Exams (${state.exams.length})` : 'Exams';
+
+            const timeline = document.getElementById('examsTimelineContainer');
+            timeline.innerHTML = '';
+
+            if (listExams.length === 0) {
+                const hasAnyExams = state.exams.length > 0;
+                timeline.innerHTML = `
+                    <div class="day-off-card">
+                        <div class="day-off-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                        </div>
+                        <h3>No Exams Scheduled</h3>
+                        <p>${hasAnyExams && !examShowAllMode ? `No exams on ${escapeHtml(activeDay.shortWeekday)} (${escapeHtml(activeDay.isoDate)}). Tap calendar icon to view all.` : 'Tap + Add Exam above when your exam schedule is announced.'}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listExams.forEach((exam, index) => {
+                const formattedDate = formatShortExamDate(exam.date);
+                const row = document.createElement('div');
+                row.className = 'timeline-row';
+                row.innerHTML = `
+                    <div class="timeline-time-cell tabular">
+                        <span class="timeline-start">${escapeHtml(exam.startTime)}</span>
+                        <span class="timeline-end">${escapeHtml(exam.endTime)}</span>
+                    </div>
+                    <div class="timeline-card-cell">
+                        <article class="course-card exam-card ${index === 0 ? 'active-card' : ''}">
+                            <div class="card-top-row">
+                                <div>
+                                    <h3 class="card-title">${escapeHtml(exam.subject)}</h3>
+                                    <p class="card-subtitle">${escapeHtml(exam.type)} · ${escapeHtml(formattedDate)}</p>
+                                </div>
+                                <button class="card-dots-btn" onclick="deleteExam('${exam.id}')" aria-label="Delete exam" title="Delete Exam">✕</button>
+                            </div>
+                            <div class="card-meta-list">
+                                <div class="card-meta-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                    <span>${escapeHtml(exam.room)}</span>
+                                </div>
+                                ${exam.notes ? `
+                                    <div class="card-meta-item">
+                                        <span>${escapeHtml(exam.notes)}</span>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </article>
+                    </div>
+                `;
+                timeline.appendChild(row);
+            });
+        }
+
+        function formatShortExamDate(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+
+        function openExamEditorModal() {
+            const select = document.getElementById('editExamSubjectField');
+            const subjects = Array.from(new Set(state.courses.map(c => c.title)));
+            select.innerHTML = '';
+            subjects.forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                select.appendChild(opt);
+            });
+
+            const week = getWeekDates();
+            const activeDay = week[selectedExamDayIndex] || week[new Date().getDay()];
+
+            document.getElementById('editExamIdField').value = '';
+            document.getElementById('editExamTypeField').value = 'Midterm';
+            document.getElementById('editExamRoomField').value = '';
+            document.getElementById('editExamDateField').value = activeDay.isoDate;
+            document.getElementById('editExamStartField').value = '10:00';
+            document.getElementById('editExamEndField').value = '12:00';
+            document.getElementById('editExamNotesField').value = '';
+            openModal('examEditorBackdrop');
+        }
+
+        function saveExamForm(event) {
+            event.preventDefault();
+            const subject = document.getElementById('editExamSubjectField').value;
+            const type = document.getElementById('editExamTypeField').value;
+            const room = document.getElementById('editExamRoomField').value.trim();
+            const date = document.getElementById('editExamDateField').value;
+            const startTime = document.getElementById('editExamStartField').value.trim();
+            const endTime = document.getElementById('editExamEndField').value.trim();
+            const notes = document.getElementById('editExamNotesField').value.trim();
+
+            if (!subject || !date || !room) return;
+
+            const parts = date.split('-');
+            const parsedDate = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            const dayName = FULL_DAYS[parsedDate.getDay()];
+
+            state.exams.push({
+                id: 'exam_' + Date.now(),
+                subject,
+                type,
+                room,
+                date,
+                dayName,
+                startTime,
+                endTime,
+                notes
+            });
+
+            // Jump to the exam's day if within current week, else show all exams
+            const week = getWeekDates();
+            const matchInWeek = week.find(w => w.isoDate === date);
+            if (matchInWeek) {
+                selectedExamDayIndex = matchInWeek.dayIndex;
+                examShowAllMode = false;
+            } else {
+                examShowAllMode = true;
+            }
+
+            saveState(true);
+            closeModal('examEditorBackdrop');
+            switchView('Exams');
+        }
+
+        function deleteExam(examId) {
+            state.exams = state.exams.filter(ex => ex.id !== examId);
+            saveState(true);
+            renderExamsView();
+        }
+
+        /* =====================================================================
+           9. ASSIGNMENTS & SUBJECT NOTES TAB
            ===================================================================== */
         function setAssignmentFilter(filter) {
             assignmentFilter = filter;
             document.getElementById('segPendingBtn').classList.toggle('active', filter === 'pending');
             document.getElementById('segCompletedBtn').classList.toggle('active', filter === 'completed');
+            document.getElementById('segNotesBtn').classList.toggle('active', filter === 'notes');
             renderAssignmentsView();
         }
 
         function renderAssignmentsView() {
             const pendingCount = state.assignments.filter(a => !a.done).length;
+            const notesCount = state.notes.length;
             document.getElementById('assignmentsCountSubtitle').textContent =
-                `${pendingCount} pending ${pendingCount === 1 ? 'task' : 'tasks'}`;
+                `${pendingCount} pending · ${notesCount} ${notesCount === 1 ? 'note' : 'notes'}`;
+
+            const container = document.getElementById('assignmentsListContainer');
+            container.innerHTML = '';
+
+            if (assignmentFilter === 'notes') {
+                if (state.notes.length === 0) {
+                    container.innerHTML = `
+                        <div class="day-off-card">
+                            <h3>No subject notes yet</h3>
+                            <p>Tap + New to save lecture notes, formulas, or reminders per subject.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Group notes by subject
+                const grouped = {};
+                state.notes.forEach(note => {
+                    if (!grouped[note.subject]) grouped[note.subject] = [];
+                    grouped[note.subject].push(note);
+                });
+
+                Object.keys(grouped).forEach(subject => {
+                    const header = document.createElement('div');
+                    header.className = 'subject-group-header';
+                    header.textContent = subject;
+                    container.appendChild(header);
+
+                    grouped[subject].forEach(note => {
+                        const card = document.createElement('div');
+                        card.className = 'task-card note-variant';
+                        card.innerHTML = `
+                            <div class="note-icon-badge">✎</div>
+                            <div class="task-body">
+                                <h4>${escapeHtml(note.title)}</h4>
+                                <div class="task-meta">${escapeHtml(note.subject)} · ${escapeHtml(note.createdAt || 'Saved Note')}</div>
+                                ${note.content ? `<div class="task-notes">${escapeHtml(note.content)}</div>` : ''}
+                            </div>
+                            <button class="task-del-btn" onclick="deleteNote('${note.id}')" aria-label="Delete note">✕</button>
+                        `;
+                        container.appendChild(card);
+                    });
+                });
+                return;
+            }
 
             const filtered = state.assignments.filter(a =>
                 assignmentFilter === 'pending' ? !a.done : a.done
             );
 
-            const container = document.getElementById('assignmentsListContainer');
-            container.innerHTML = '';
-
             if (filtered.length === 0) {
                 container.innerHTML = `
                     <div class="day-off-card">
                         <h3>${assignmentFilter === 'pending' ? 'All caught up' : 'No completed tasks yet'}</h3>
-                        <p>${assignmentFilter === 'pending' ? 'Tap + New to add a Group 8 assignment.' : 'Checked assignments appear here.'}</p>
+                        <p>${assignmentFilter === 'pending' ? 'Tap + New to add a Group 8 assignment or subject note.' : 'Checked assignments appear here.'}</p>
                     </div>
                 `;
                 return;
@@ -2039,7 +2706,27 @@
             return card;
         }
 
-        function openNewAssignmentModal(preselectSubject = '') {
+        function switchNewItemKind(kind) {
+            document.getElementById('newItemKindField').value = kind;
+            const isAssign = kind === 'assignment';
+
+            document.getElementById('itemKindAssignBtn').classList.toggle('active', isAssign);
+            document.getElementById('itemKindNoteBtn').classList.toggle('active', !isAssign);
+            document.getElementById('newItemModalHeading').textContent = isAssign ? 'New Assignment' : 'New Subject Note';
+            document.getElementById('newItemSubmitBtn').textContent = isAssign ? 'Save Assignment' : 'Save Note';
+
+            const dueWrapper = document.getElementById('taskDueLabelWrapper');
+            const dueInput = document.getElementById('taskDueInput');
+            dueWrapper.classList.toggle('hidden', !isAssign);
+            dueInput.required = isAssign;
+
+            document.getElementById('taskNotesLabelText').textContent = isAssign ? 'Notes (Optional)' : 'Note Content';
+            document.getElementById('taskTitleInput').placeholder = isAssign
+                ? 'e.g. Sheet 3 or Lab Report'
+                : 'e.g. Week 4 Lecture Key Points';
+        }
+
+        function openNewItemModal(preselectSubject = '', defaultKind = 'assignment') {
             const select = document.getElementById('taskSubjectSelect');
             const subjects = Array.from(new Set(state.courses.map(c => c.title)));
             select.innerHTML = '';
@@ -2053,7 +2740,6 @@
                 select.value = preselectSubject;
             }
 
-            // Default due date: 2 days from now at 09:00 AM
             const defaultDue = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000);
             defaultDue.setHours(9, 0, 0, 0);
             const tzOffset = defaultDue.getTimezoneOffset() * 60000;
@@ -2062,6 +2748,8 @@
             document.getElementById('taskTitleInput').value = '';
             document.getElementById('taskDueInput').value = localISO;
             document.getElementById('taskNotesInput').value = '';
+
+            switchNewItemKind(defaultKind);
             openModal('newAssignmentBackdrop');
         }
 
@@ -2077,13 +2765,36 @@
             });
         }
 
-        function saveNewAssignment(event) {
+        function saveNewItem(event) {
             event.preventDefault();
+            const kind = document.getElementById('newItemKindField').value;
             const title = document.getElementById('taskTitleInput').value.trim();
             const subject = document.getElementById('taskSubjectSelect').value;
+            const notesText = document.getElementById('taskNotesInput').value.trim();
+            if (!title || !subject) return;
+
+            if (kind === 'note') {
+                const createdAt = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                state.notes.unshift({
+                    id: 'note_' + Date.now(),
+                    subject,
+                    title,
+                    content: notesText,
+                    createdAt
+                });
+                saveState(true);
+                closeModal('newAssignmentBackdrop');
+                renderScheduleView();
+                if (activeView === 'Assignments') {
+                    setAssignmentFilter('notes');
+                } else {
+                    renderAssignmentsView();
+                }
+                return;
+            }
+
             const dueRaw = document.getElementById('taskDueInput').value.trim();
-            const notes = document.getElementById('taskNotesInput').value.trim();
-            if (!title || !dueRaw) return;
+            if (!dueRaw) return;
 
             const dueParsed = new Date(dueRaw);
             const dueTimestamp = isNaN(dueParsed.getTime()) ? null : dueParsed.getTime();
@@ -2095,7 +2806,7 @@
                 subject,
                 dueDate: dueDateFormatted,
                 dueTimestamp,
-                notes,
+                notes: notesText,
                 done: false
             });
 
@@ -2122,8 +2833,15 @@
             renderAssignmentsView();
         }
 
+        function deleteNote(noteId) {
+            state.notes = state.notes.filter(n => n.id !== noteId);
+            saveState(true);
+            renderScheduleView();
+            renderAssignmentsView();
+        }
+
         /* =====================================================================
-           8. COURSE THREE-DOTS ACTION SHEET
+           10. COURSE THREE-DOTS ACTION SHEET
            ===================================================================== */
         function openCourseActionSheet(courseId) {
             const course = state.courses.find(c => c.id === courseId);
@@ -2138,10 +2856,16 @@
             openModal('courseActionBackdrop');
         }
 
-        function actionAddAssignmentForCourse() {
+        function actionViewSubjectDetails() {
             const course = state.courses.find(c => c.id === selectedActionCourseId);
             closeModal('courseActionBackdrop');
-            openNewAssignmentModal(course ? course.title : '');
+            if (course) openSubjectDetailsSheet(course.title);
+        }
+
+        function actionAddItemForCourse(kind) {
+            const course = state.courses.find(c => c.id === selectedActionCourseId);
+            closeModal('courseActionBackdrop');
+            openNewItemModal(course ? course.title : '', kind);
         }
 
         function actionEditSelectedCourse() {
@@ -2160,7 +2884,7 @@
         }
 
         /* =====================================================================
-           9. ADMIN & BACKUP VIEW
+           11. ADMIN & BACKUP VIEW
            ===================================================================== */
         function unlockAdminWithPin(event) {
             event.preventDefault();
@@ -2332,10 +3056,13 @@
                         state = {
                             adminPin: parsed.adminPin || state.adminPin,
                             courses: parsed.courses,
-                            assignments: Array.isArray(parsed.assignments) ? parsed.assignments : []
+                            exams: Array.isArray(parsed.exams) ? parsed.exams : [],
+                            assignments: Array.isArray(parsed.assignments) ? parsed.assignments : [],
+                            notes: Array.isArray(parsed.notes) ? parsed.notes : []
                         };
                         saveState(true);
                         renderScheduleView();
+                        renderExamsView();
                         renderAssignmentsView();
                         renderAdminView();
                         showToast('Backup restored');
@@ -2362,7 +3089,7 @@
         }
 
         /* =====================================================================
-           10. HELPERS & INITIALIZATION
+           12. HELPERS & INITIALIZATION
            ===================================================================== */
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
@@ -2396,6 +3123,7 @@
             loadState();
             loadNotifPrefs();
             renderScheduleView();
+            renderExamsView();
             checkAndDispatchReminders();
             setInterval(() => {
                 renderScheduleView();
