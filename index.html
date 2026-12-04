@@ -54,10 +54,11 @@
             --separator: rgba(60, 60, 67, 0.18);
             --opaqueSeparator: #C6C6C8;
 
-            /* Adaptive Brand & Semantic Accents (Light Mode) */
-            --brandAccent: #1C2541;
-            --brandAccentForeground: #FFFFFF;
-            --brandAccentSoft: rgba(28, 37, 65, 0.10);
+            /* White Brand Accent & Semantic Accents (Light Mode) */
+            --brandAccent: #FFFFFF;
+            --brandAccentForeground: #1A1D1F;
+            --brandAccentSoft: rgba(255, 255, 255, 0.85);
+            --selectedSurfaceBorder: rgba(60, 60, 67, 0.16);
             --systemOrange: #FF9500;
             --systemOrangeSoft: rgba(255, 149, 0, 0.14);
             --systemRed: #FF3B30;
@@ -66,7 +67,7 @@
 
             /* Elevation & Materials */
             --sheetShadow: 0 -4px 24px rgba(0, 0, 0, 0.04);
-            --navMaterial: rgba(255, 255, 255, 0.86);
+            --navMaterial: rgba(255, 255, 255, 0.88);
             --navShadow: 0 8px 30px rgba(0, 0, 0, 0.10);
             --backdropScrim: rgba(0, 0, 0, 0.38);
 
@@ -102,10 +103,11 @@
                 --separator: rgba(84, 84, 88, 0.55);
                 --opaqueSeparator: #38383A;
 
-                /* Adaptive Desaturated Brand & Semantic Accents (Dark Mode) */
-                --brandAccent: #6C8AE4;
-                --brandAccentForeground: #0B1120;
-                --brandAccentSoft: rgba(108, 138, 228, 0.18);
+                /* White Brand Accent & Semantic Accents (Dark Mode) */
+                --brandAccent: #FFFFFF;
+                --brandAccentForeground: #000000;
+                --brandAccentSoft: rgba(255, 255, 255, 0.16);
+                --selectedSurfaceBorder: rgba(255, 255, 255, 0.28);
                 --systemOrange: #FF9F0A;
                 --systemOrangeSoft: rgba(255, 159, 10, 0.18);
                 --systemRed: #FF453A;
@@ -114,7 +116,7 @@
 
                 /* Elevation & Materials */
                 --sheetShadow: 0 -1px 0 var(--separator);
-                --navMaterial: rgba(28, 28, 30, 0.84);
+                --navMaterial: rgba(28, 28, 30, 0.86);
                 --navShadow: 0 10px 32px rgba(0, 0, 0, 0.55);
                 --backdropScrim: rgba(0, 0, 0, 0.62);
             }
@@ -237,12 +239,13 @@
 
         .today-pill-btn {
             padding: 9px 14px;
-            border: 0;
+            border: 0.5px solid var(--selectedSurfaceBorder);
             border-radius: 12px;
             background-color: var(--brandAccentSoft);
-            color: var(--brandAccent);
+            color: var(--label);
             font-size: 13px;
             font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             transition: transform 0.14s ease, opacity 0.14s ease;
         }
 
@@ -254,10 +257,10 @@
         .icon-pill-btn {
             width: 36px;
             height: 36px;
-            border: 0;
+            border: 0.5px solid var(--selectedSurfaceBorder);
             border-radius: 12px;
             background-color: var(--brandAccentSoft);
-            color: var(--brandAccent);
+            color: var(--label);
             display: grid;
             place-items: center;
             transition: transform 0.14s ease, background-color 0.14s ease;
@@ -266,6 +269,7 @@
         .icon-pill-btn.active {
             background-color: var(--brandAccent);
             color: var(--brandAccentForeground);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
         }
 
         .today-pill-btn:active, .icon-pill-btn:active {
@@ -309,9 +313,14 @@
 
         .day-pill.selected {
             background-color: var(--brandAccent);
+            border: 0.5px solid var(--selectedSurfaceBorder);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
         }
 
-        .day-pill.selected span,
+        .day-pill.selected span {
+            color: var(--secondaryLabel);
+        }
+
         .day-pill.selected strong {
             color: var(--brandAccentForeground);
         }
@@ -323,10 +332,6 @@
             height: 4px;
             border-radius: 50%;
             background-color: var(--systemOrange);
-        }
-
-        .day-pill.selected .day-pill-dot {
-            background-color: var(--brandAccentForeground);
         }
 
         /* Timeline Column Headers & Rows */
@@ -429,10 +434,12 @@
         .course-card.active-card {
             background-color: var(--brandAccent);
             color: var(--brandAccentForeground);
+            border: 1px solid var(--selectedSurfaceBorder);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
         }
 
         .course-card.active-card::before {
-            background-color: rgba(255, 255, 255, 0.12);
+            background-color: rgba(120, 120, 128, 0.10);
         }
 
         .course-card.exam-card {
@@ -465,7 +472,7 @@
 
         .course-card.active-card .card-subtitle {
             color: var(--brandAccentForeground);
-            opacity: 0.85;
+            opacity: 0.72;
         }
 
         .card-dots-btn {
@@ -506,7 +513,7 @@
 
         .course-card.active-card .card-meta-item {
             color: var(--brandAccentForeground);
-            opacity: 0.92;
+            opacity: 0.86;
         }
 
         .instructor-badge {
@@ -523,7 +530,7 @@
         }
 
         .course-card.active-card .instructor-badge {
-            background-color: rgba(255, 255, 255, 0.24);
+            background-color: rgba(120, 120, 128, 0.16);
             color: var(--brandAccentForeground);
         }
 
@@ -538,7 +545,7 @@
         }
 
         .card-task-pill {
-            border: 0;
+            border: 0.5px solid var(--selectedSurfaceBorder);
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -556,7 +563,7 @@
         }
 
         .course-card.active-card .card-task-pill {
-            background-color: rgba(255, 255, 255, 0.22);
+            background-color: rgba(120, 120, 128, 0.14);
             color: var(--brandAccentForeground);
         }
 
@@ -576,8 +583,9 @@
             width: 44px;
             height: 44px;
             border-radius: 14px;
-            background-color: var(--secondarySystemGroupedBackground);
-            color: var(--label);
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
+            border: 0.5px solid var(--selectedSurfaceBorder);
             display: grid;
             place-items: center;
             margin-bottom: 4px;
@@ -622,16 +630,16 @@
 
         .minimal-add-btn {
             padding: 8px 14px;
-            border: 0;
+            border: 0.5px solid var(--selectedSurfaceBorder);
             border-radius: 12px;
-            background-color: var(--tertiarySystemFill);
-            color: var(--label);
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
             font-size: 12px;
             font-weight: 700;
         }
 
         .minimal-add-btn:active {
-            opacity: 0.75;
+            opacity: 0.78;
         }
 
         /* iOS Segmented Control */
@@ -661,9 +669,9 @@
         }
 
         .filter-seg-btn.active {
-            background-color: var(--tertiarySystemBackground);
-            color: var(--label);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
         }
 
         /* Task & Note Cards */
@@ -686,11 +694,14 @@
             width: 26px;
             height: 26px;
             border-radius: 8px;
-            background-color: var(--brandAccentSoft);
-            color: var(--brandAccent);
+            border: 0.5px solid var(--selectedSurfaceBorder);
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
             display: grid;
             place-items: center;
             margin-top: 1px;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .task-check-btn {
@@ -704,11 +715,13 @@
             display: grid;
             place-items: center;
             padding: 0;
+            font-size: 12px;
+            font-weight: 700;
         }
 
         .task-card.done .task-check-btn {
             background-color: var(--brandAccent);
-            border-color: var(--brandAccent);
+            border-color: var(--selectedSurfaceBorder);
         }
 
         .task-body h4 {
@@ -827,7 +840,7 @@
             left: 3px;
             bottom: 3px;
             border-radius: 50%;
-            background-color: #FFFFFF;
+            background-color: var(--brandAccent);
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
             transition: transform 0.2s ease;
         }
@@ -873,7 +886,7 @@
             width: 100%;
             min-height: 46px;
             padding: 12px 16px;
-            border: 0;
+            border: 0.5px solid var(--separator);
             border-radius: 14px;
             background-color: var(--tertiarySystemGroupedBackground);
             color: var(--label);
@@ -889,6 +902,7 @@
         .admin-action-btn.primary {
             background-color: var(--brandAccent);
             color: var(--brandAccentForeground);
+            border-color: var(--selectedSurfaceBorder);
         }
 
         .admin-class-item {
@@ -954,7 +968,11 @@
         }
 
         .nav-tab-btn.active {
-            color: var(--brandAccent);
+            color: var(--label);
+        }
+
+        .nav-tab-btn.active svg {
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
         }
 
         /* Bottom Sheets & Modals */
@@ -1048,7 +1066,7 @@
         }
 
         .field-input:focus {
-            border-color: var(--brandAccent);
+            border-color: var(--label);
         }
 
         .two-col {
@@ -1060,7 +1078,7 @@
         .submit-btn {
             height: 46px;
             margin-top: 4px;
-            border: 0;
+            border: 0.5px solid var(--selectedSurfaceBorder);
             border-radius: 14px;
             background-color: var(--brandAccent);
             color: var(--brandAccentForeground);
@@ -1104,9 +1122,9 @@
             transform: translateX(-50%);
             padding: 10px 18px;
             border-radius: 999px;
-            background-color: var(--tertiarySystemBackground);
-            color: var(--label);
-            border: 0.5px solid var(--separator);
+            background-color: var(--brandAccent);
+            color: var(--brandAccentForeground);
+            border: 0.5px solid var(--selectedSurfaceBorder);
             font-size: 12px;
             font-weight: 600;
             z-index: 90;
@@ -1279,7 +1297,7 @@
                             <strong>Assignment Deadline</strong>
                             <span>24 hours (1 day) before due time</span>
                         </div>
-                        <span style="font-size: 12px; font-weight: 700; color: var(--brandAccent);">1 Day Before</span>
+                        <span style="font-size: 12px; font-weight: 700; color: var(--label);">1 Day Before</span>
                     </div>
                     <div class="notif-row">
                         <button type="button" class="minimal-add-btn" style="width: 100%;" onclick="sendTestNotification()">Send Test Notification</button>
@@ -1377,7 +1395,7 @@
 
     </div>
 
-    <!-- MODAL 1: SUBJECT DETAILS SHEET (OPENS WHEN TAPPING ASSIGNMENTS/NOTES PILL ON A COURSE CARD) -->
+    <!-- MODAL 1: SUBJECT DETAILS SHEET -->
     <div id="subjectDetailsBackdrop" class="modal-backdrop hidden" onclick="closeBackdrop(event, 'subjectDetailsBackdrop')">
         <div class="modal-sheet" onclick="event.stopPropagation()">
             <div class="sheet-grabber"></div>
@@ -2330,7 +2348,7 @@
         }
 
         /* =====================================================================
-           7. SUBJECT DETAILS BOTTOM SHEET (SHOWS ASSIGNMENTS & NOTES WHEN TAPPED)
+           7. SUBJECT DETAILS BOTTOM SHEET
            ===================================================================== */
         function openSubjectDetailsSheet(subjectName, focusSection = 'all') {
             activeSubjectSheetName = subjectName;
@@ -2411,7 +2429,7 @@
         }
 
         /* =====================================================================
-           8. EXAMS VIEW (SAME DESIGN AS LECTURES, STARTS EMPTY)
+           8. EXAMS VIEW
            ===================================================================== */
         function selectExamDay(dayIndex) {
             selectedExamDayIndex = dayIndex;
@@ -2587,7 +2605,6 @@
                 notes
             });
 
-            // Jump to the exam's day if within current week, else show all exams
             const week = getWeekDates();
             const matchInWeek = week.find(w => w.isoDate === date);
             if (matchInWeek) {
@@ -2639,7 +2656,6 @@
                     return;
                 }
 
-                // Group notes by subject
                 const grouped = {};
                 state.notes.forEach(note => {
                     if (!grouped[note.subject]) grouped[note.subject] = [];
